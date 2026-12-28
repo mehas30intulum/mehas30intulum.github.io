@@ -348,6 +348,13 @@ details.rec li span{color:#3a281f;font-size:15px;opacity:1}
 table.costs td:last-child,.bdays details.more.costs li b{color:#2e1d14;font-weight:500}
 table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c463a;font-weight:400}
 .ride .ast{color:#b5766a;font-weight:800;margin-left:1px}
+/* dec28h: a different soft sheen per section */
+.wrap>section:has(#before){--pearlw:linear-gradient(135deg,#f7e3dc 0%,#f1d3cb 40%,#f6e4dc 70%,#eecfc6 100%)}
+.wrap>section:has(#flights){--pearlw:linear-gradient(135deg,#f6ecd9 0%,#efdfc2 40%,#f5ead6 70%,#ead8b8 100%)}
+.wrap>section:has(#costs){--pearlw:linear-gradient(135deg,#eef0e2 0%,#e2e6d2 40%,#eef0e3 70%,#dce1cb 100%)}
+.wrap>section:has(#places){--pearlw:linear-gradient(135deg,#f6e6d8 0%,#efd6c2 40%,#f5e5d6 70%,#eaccb6 100%)}
+.wrap>section:has(#pack){--pearlw:linear-gradient(135deg,#f1e6ea 0%,#e8d6dd 40%,#f1e6ea 70%,#e2cdd6 100%)}
+.wrap>section:has(#crew){background:linear-gradient(135deg,rgba(227,179,163,.16),rgba(233,207,160,.07) 50%,rgba(127,169,154,.12))}
 </style></head><body>
 
 <div class="wrap">
@@ -365,7 +372,7 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
     <div><a class="spot sm" href="https://open.spotify.com/playlist/7pbTSe8EyP1lrNjU43a3B9?si=eff3f9b6e1be414b&amp;pt=fa982d05a3401653d1cbc1c92b6ffc7a" target="_blank" rel="noopener"><img class="cover" src="https://image-cdn-ak.spotifycdn.com/image/ab676d63000076a0a4d730dfd0fa6e16fda39439" alt="" width="40" height="40" onerror="this.style.display='none'"><span>Tulum NYE 🥂🏝<small>Our Spotify playlist. Tap to add your songs 🎶</small></span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path d="M6.2 9.3c3.9-1.2 8.3-.8 11.6 1.1M7 12.6c3.2-.9 6.6-.6 9.3.9M7.8 15.7c2.5-.6 5-.4 7.1.7" fill="none" stroke="#0b0b0b" stroke-width="1.7" stroke-linecap="round"/></svg></a></div>
   </header>
 
-  <nav class="jump main" aria-label="Sections"><a href="#before" class="d4">Before you come</a><a href="#crew" class="d1">Who's coming</a><a href="#flights" class="d5">Flights + rides</a><a href="#plan" class="d3">Itinerary</a><a href="#costs" class="d2">What to budget</a><a href="#places" class="d4">Tulum recommendations</a><a href="#pack" class="d0">Packing list</a></nav>
+  <nav class="jump main" aria-label="Sections"><a href="#before" class="d4">Before you come</a><a href="#crew" class="d1">The crew</a><a href="#flights" class="d5">Flights + rides</a><a href="#plan" class="d3">Itinerary</a><a href="#costs" class="d2">Budget</a><a href="#places" class="d4">Tulum recommendations</a><a href="#pack" class="d0">Packing list</a></nav>
 
   <section>
     <h2 id="before">Before you come</h2>
@@ -374,11 +381,12 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
       <div class="must"><b>!</b><span><strong>Pay the Visitax.</strong> It's the required tourist tax here, about $15 per person. Pay on <a href="https://visitax.gob.mx/" target="_blank" rel="noopener">visitax.gob.mx</a> then screenshot + save the QR code. They may ask for it at the airport and paying there costs more.</span></div>
       <div class="cash"><b>💵</b><span><strong>Bring a debit card and a little cash.</strong> $1 USD = ~20 MXN pesos. You need a debit card to take out cash. You can exchange some at the airport but the rate is bad. An ATM inside a bank is the safest and has the best rate, like <a href="https://www.google.com/maps/search/?api=1&query=Scotiabank+Tulum" target="_blank" rel="noopener">Scotiabank in town</a>. Skip the stand-alone ATMs on the street. We can ask our driver to stop by one whenever.<br><strong>Paying by card (debit or credit)?</strong> Always pay in pesos (MXN) if the machine asks. It's cheaper even if your card has a foreign fee.</span></div>
       <div class="apps"><b>📱</b><span><strong>Have WhatsApp ready.</strong> Our driver will message you on <a href="https://apps.apple.com/app/id310633997" target="_blank" rel="noopener">WhatsApp</a> about your airport pickup, and it's how we'll reach him all trip. <a href="https://apps.apple.com/app/id585027354" target="_blank" rel="noopener">Google Maps</a> helps too.</span></div>
+      <div class="apps"><b>🚐</b><span><strong>We have a private driver.</strong> He does all the airport rides and is on call 8 AM to 3 AM every day, so no need to rent a car.</span></div>
     </div>
   </section>
 
   <section>
-    <h2 id="crew">Who's coming</h2>
+    <h2 id="crew">The crew</h2>
     <div class="crew">
       <div class="pol"><img src="p-meha.jpg" width="480" height="480" loading="lazy" alt="Meha"><b>Meha</b><span>The birthday girl. Party girl since '96 🪩</span></div>
       <div class="pol"><img src="p-sneha.jpg" width="480" height="480" loading="lazy" alt="Sneha"><b>Sneha</b><span>Meha's sister. Lives in SF, Roblox engineer, gamer. Does what she wants 🎮</span></div>
@@ -406,11 +414,11 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
 
   <section>
     <h2 id="flights">Flights + rides</h2>
-    <p class="legend">Each box is one van, with its pickup time. Everyone in a box rides together. <b>*</b> is the contact for that ride.</p>
+    <p class="legend">Each group is one ride, with its pickup time and who's riding together. <b>*</b> is the contact for that ride.</p>
     <h3 class="fh">Getting there</h3>
     <div class="rides">
       <div class="ride"><div class="rh"><span class="van"><svg class="vanic" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 2.5C2 1.7 2.7 1 3.5 1h13.2c.6 0 1.2.3 1.6.8l4 5 3.3 1c.8.2 1.4 1 1.4 1.800V12c0 .6-.4 1-1 1h-1.600a3 3 0 0 0-5.800 0H10.400a3 3 0 0 0-5.800 0H3c-.6 0-1-.4-1-1z" fill="#1c1c1c"/><path d="M12 2.800h4.300l3 3.900H12zM4 2.800h6.300v3.900H4z" fill="#8a8f96"/><circle cx="7.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/><circle cx="21.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/></svg> Wed 12/30 · 10:00 AM</span><span class="ppl">2 people</span><span class="ppl ct">contact: <b>Clif</b></span><span>Cancun airport to the villa</span></div><ul><li><b>Nikki, Clif</b><span>Charleston → Cancun 9:00 AM<small><a href="https://www.flightaware.com/live/flight/MXY396" target="_blank" rel="noopener">Breeze MX396</a></small></span></li></ul></div>
-      <div class="ride"><div class="rh"><span class="van"><svg class="vanic" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 2.5C2 1.7 2.7 1 3.5 1h13.2c.6 0 1.2.3 1.6.8l4 5 3.3 1c.8.2 1.4 1 1.4 1.800V12c0 .6-.4 1-1 1h-1.600a3 3 0 0 0-5.800 0H10.400a3 3 0 0 0-5.800 0H3c-.6 0-1-.4-1-1z" fill="#1c1c1c"/><path d="M12 2.800h4.300l3 3.900H12zM4 2.800h6.300v3.900H4z" fill="#8a8f96"/><circle cx="7.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/><circle cx="21.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/></svg> Wed 12/30 · 3:00 PM</span><span class="ppl">5 people</span><span class="ppl ct">contact: <b>Meha</b></span><span>Tulum airport to the villa</span></div><ul><li><b>Meha, Sneha, Victoria, Max</b><span>Philadelphia 8:00 AM → Tulum 2:05 PM<small><a href="https://www.flightaware.com/live/flight/DAL1180" target="_blank" rel="noopener">Delta 1180</a> + <a href="https://www.flightaware.com/live/flight/DAL1773" target="_blank" rel="noopener">1773</a>, via Atlanta</small></span></li><li><b>Jay</b><span>Chicago 6:25 AM → Tulum 2:05 PM<small><a href="https://www.flightaware.com/live/flight/DAL1247" target="_blank" rel="noopener">Delta 1247</a> + <a href="https://www.flightaware.com/live/flight/DAL1773" target="_blank" rel="noopener">1773</a>, via Atlanta</small></span></li></ul></div>
+      <div class="ride"><div class="rh"><span class="van"><svg class="vanic" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 2.5C2 1.7 2.7 1 3.5 1h13.2c.6 0 1.2.3 1.6.8l4 5 3.3 1c.8.2 1.4 1 1.4 1.800V12c0 .6-.4 1-1 1h-1.600a3 3 0 0 0-5.800 0H10.400a3 3 0 0 0-5.800 0H3c-.6 0-1-.4-1-1z" fill="#1c1c1c"/><path d="M12 2.800h4.300l3 3.900H12zM4 2.800h6.300v3.900H4z" fill="#8a8f96"/><circle cx="7.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/><circle cx="21.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/></svg> Wed 12/30 · 2:45 PM</span><span class="ppl">5 people</span><span class="ppl ct">contact: <b>Meha</b></span><span>Tulum airport to the villa</span></div><ul><li><b>Meha, Sneha, Victoria, Max</b><span>Philadelphia 8:00 AM → Tulum 2:05 PM<small><a href="https://www.flightaware.com/live/flight/DAL1180" target="_blank" rel="noopener">Delta 1180</a> + <a href="https://www.flightaware.com/live/flight/DAL1773" target="_blank" rel="noopener">1773</a>, via Atlanta</small></span></li><li><b>Jay</b><span>Chicago 6:25 AM → Tulum 2:05 PM<small><a href="https://www.flightaware.com/live/flight/DAL1247" target="_blank" rel="noopener">Delta 1247</a> + <a href="https://www.flightaware.com/live/flight/DAL1773" target="_blank" rel="noopener">1773</a>, via Atlanta</small></span></li></ul></div>
       <div class="ride"><div class="rh"><span class="van"><svg class="vanic" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 2.5C2 1.7 2.7 1 3.5 1h13.2c.6 0 1.2.3 1.6.8l4 5 3.3 1c.8.2 1.4 1 1.4 1.800V12c0 .6-.4 1-1 1h-1.600a3 3 0 0 0-5.800 0H10.400a3 3 0 0 0-5.800 0H3c-.6 0-1-.4-1-1z" fill="#1c1c1c"/><path d="M12 2.800h4.300l3 3.900H12zM4 2.800h6.300v3.900H4z" fill="#8a8f96"/><circle cx="7.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/><circle cx="21.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/></svg> Wed 12/30 · 4:15 PM</span><span class="ppl">2 people</span><span class="ppl ct">contact: <b>Elliot</b></span><span>Tulum airport to the villa</span></div><ul><li><b>Theresa, Elliot</b><span>Phoenix 7:15 AM → Tulum 3:35 PM<small><a href="https://www.flightaware.com/live/flight/UAL1318" target="_blank" rel="noopener">United 1318</a> + <a href="https://www.flightaware.com/live/flight/UAL1600" target="_blank" rel="noopener">1600</a>, via Houston</small></span></li></ul></div>
       <div class="ride"><div class="rh"><span class="van"><svg class="vanic" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 2.5C2 1.7 2.7 1 3.5 1h13.2c.6 0 1.2.3 1.6.8l4 5 3.3 1c.8.2 1.4 1 1.4 1.800V12c0 .6-.4 1-1 1h-1.600a3 3 0 0 0-5.800 0H10.400a3 3 0 0 0-5.800 0H3c-.6 0-1-.4-1-1z" fill="#1c1c1c"/><path d="M12 2.800h4.300l3 3.900H12zM4 2.800h6.300v3.900H4z" fill="#8a8f96"/><circle cx="7.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/><circle cx="21.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/></svg> Thu 12/31 · 3:30 PM</span><span class="ppl">3 people</span><span class="ppl ct">contact: <b>Kajal</b></span><span>Cancun airport to the villa</span></div><ul><li><b>Kajal</b><span>New York JFK 9:40 AM → Cancun 2:00 PM<small><a href="https://www.flightaware.com/live/flight/JBU1851" target="_blank" rel="noopener">JetBlue 1851</a></small></span></li><li><b>Shivani</b><span>Detroit 10:05 AM → Cancun 2:07 PM<small><a href="https://www.flightaware.com/live/flight/DAL578" target="_blank" rel="noopener">Delta 578</a></small></span></li><li><b>Laura</b><span>Philadelphia 8:10 AM → Cancun 2:50 PM<small><a href="https://www.flightaware.com/live/flight/JBU2375" target="_blank" rel="noopener">JetBlue 2375</a> + <a href="https://www.flightaware.com/live/flight/JBU2795" target="_blank" rel="noopener">2795</a>, via Fort Lauderdale</small></span></li></ul></div>
     </div>
@@ -495,7 +503,7 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
 
 
   <section>
-    <h2 id="costs">What to budget</h2>
+    <h2 id="costs">Budget</h2>
     <ul class="list">
       <li>I'm covering the villa. If everyone can chip in $50 per person per night toward the extra fees and taxes that would help a lot.</li>
       <li>Final costs may shift a little. We can settle up after the trip.</li>
@@ -619,7 +627,9 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
       ['Delek','Delek Tulum','Boho beach club, home of Checkpoint Ciao pizza and spritzes.'],
       ['Hotel Panamera','Hotel Panamera Tulum','Small hotel beach club with a pool. On the cheaper side.'],
       ['Ahau','Ahau Tulum','Beach beds and day parties, next to the big wooden Ven a la Luz sculpture.'],
-      ["Ziggy's",'Ziggys Beach Club Tulum','Relaxed beach club with a sit-down restaurant.']
+      ["Ziggy's",'Ziggys Beach Club Tulum','Relaxed beach club with a sit-down restaurant.'],
+      ['Umi','Umi Tulum','Beach club on the beach road.'],
+      ['La Zebra','La Zebra Tulum','Beachfront hotel with a restaurant and beach club. Walk in only.']
     ]],
     ['💧 Cenotes','#7f9a68',[
       ['Vesica','Vesica Cenote Tulum','Cenote club with daybeds and drinks. Jan 1.',1],
@@ -633,8 +643,7 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
     ]],
     ['🍦 Dessert','#d3a0ac',[
       ['Campanella','Campanella Cremerie Tulum','Gelato, coffee and pastries. Town.'],
-      ['Churros La Lupita','Churros La Lupita Tulum','Churros with caramel, chocolate or condensed milk.'],
-      ['Sweets to try','La Comer Tulum','Horchata, Mexican hot chocolate, churros, paletas and tamarind candy. Easy to find at La Comer.']
+      ['Churros La Lupita','Churros La Lupita Tulum','Churros with caramel, chocolate or condensed milk.']
     ]]
   ];
   var box=document.getElementById('placelist');
