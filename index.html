@@ -347,6 +347,7 @@ details.rec li span{color:#3a281f;font-size:15px;opacity:1}
 .bdays details.more.costs li b small{font-size:13px}
 table.costs td:last-child,.bdays details.more.costs li b{color:#2e1d14;font-weight:500}
 table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c463a;font-weight:400}
+.ride .ast{color:#b5766a;font-weight:800;margin-left:1px}
 </style></head><body>
 
 <div class="wrap">
@@ -405,7 +406,7 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
 
   <section>
     <h2 id="flights">Flights + rides</h2>
-    <p class="legend">Each box is one van, with its pickup time. Everyone in a box rides together.</p>
+    <p class="legend">Each box is one van, with its pickup time. Everyone in a box rides together. <b>*</b> is the contact for that ride.</p>
     <h3 class="fh">Getting there</h3>
     <div class="rides">
       <div class="ride"><div class="rh"><span class="van"><svg class="vanic" viewBox="0 0 28 16" width="26" height="15" aria-hidden="true"><path d="M2 2.5C2 1.7 2.7 1 3.5 1h13.2c.6 0 1.2.3 1.6.8l4 5 3.3 1c.8.2 1.4 1 1.4 1.800V12c0 .6-.4 1-1 1h-1.600a3 3 0 0 0-5.800 0H10.400a3 3 0 0 0-5.800 0H3c-.6 0-1-.4-1-1z" fill="#1c1c1c"/><path d="M12 2.800h4.300l3 3.900H12zM4 2.800h6.300v3.900H4z" fill="#8a8f96"/><circle cx="7.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/><circle cx="21.500" cy="13.200" r="2.200" fill="#1c1c1c" stroke="#d9d9d9" stroke-width=".8"/></svg> Wed 12/30 · 10:00 AM</span><span class="ppl">2 people</span><span class="ppl ct">contact: <b>Clif</b></span><span>Cancun airport to the villa</span></div><ul><li><b>Nikki, Clif</b><span>Charleston → Cancun 9:00 AM<small><a href="https://www.flightaware.com/live/flight/MXY396" target="_blank" rel="noopener">Breeze MX396</a></small></span></li></ul></div>
@@ -664,4 +665,5 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
   c.addEventListener('change',upd); upd();
 })();
 </script>
+<script>document.querySelectorAll('.ride').forEach(function(r){var c=r.querySelector('.ct b');if(!c)return;var n=c.textContent;r.querySelector('.ct').remove();r.querySelectorAll('li>b').forEach(function(b){b.innerHTML=b.innerHTML.replace(new RegExp('\\b'+n+'\\b'),n+'<span class="ast">*</span>');});});</script>
 </body></html>
