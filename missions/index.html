@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NYE Missions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#2e1d14;--muted:#7a6558;--line:#e2d6cb;--brown:#5a3a26;--gold:#b98a3e;--bad:#a8392b;--good:#4d7a3f;
+  --pearl:linear-gradient(135deg,#fffdfb 0%,#f6eef0 30%,#eef3f5 55%,#fbf5ea 80%,#fffdfb 100%);
+  --bronze:linear-gradient(120deg,#6b4423 0%,#e9cfa0 22%,#8a5a2e 45%,#f3dfb6 62%,#7a4a22 82%,#d9b77c 100%);
+  --display:"Bodoni Moda","Didot","Times New Roman",serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{background:#1f130d}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;min-height:100vh;
+  background:radial-gradient(ellipse 110% 420px at 50% -120px,rgba(214,160,90,.30),transparent 70%),linear-gradient(170deg,#24160f 0%,#3a2619 38%,#1c110b 70%,#2e1d13 100%) fixed;background-color:#1f130d}
+[hidden]{display:none!important}
+#app{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f6ecdf}
+.top h1{font-family:var(--display);font-weight:500;font-size:26px;margin:0;letter-spacing:.02em}
+.top .who{display:flex;align-items:center;gap:8px;font-size:14px}
+.top .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid #e9cfa0}
+.top .who b{font-family:var(--display);font-size:20px;font-weight:500}
+.testbar{background:#e9cfa0;color:#3d2616;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:500;text-align:center}
+.card{background:var(--pearl) padding-box,var(--bronze) border-box;border:1.5px solid transparent;border-radius:20px;padding:20px 18px;box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 #fff}
+.card h2{font-family:var(--display);font-weight:500;font-size:24px;margin:0 0 8px;color:var(--brown)}
+.card p{margin:0 0 10px}
+.muted{color:var(--muted);font-size:14px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;border:1px solid rgba(233,207,160,.45);background:rgba(255,255,255,.06);color:#efe2d0;border-radius:999px;padding:9px 4px;font:500 13.5px var(--body);cursor:pointer}
+.tabs button.on{background:var(--pearl);color:#3d2616;border-color:#fff}
+.tabs button i{font-style:normal;background:var(--bad);color:#fff;border-radius:999px;padding:0 6px;font-size:11px;margin-left:3px}
+.mission{text-align:center;padding:26px 20px}
+.mission .txt{font-family:var(--display);font-size:25px;line-height:1.25;margin:12px 0 18px;text-wrap:balance}
+.pts{display:inline-block;background:#3d2616;color:#f3dfb6;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+.big{font-family:var(--display);font-size:54px;line-height:1;color:var(--brown);font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font:700 16px var(--body);cursor:pointer;background:linear-gradient(160deg,#4a2f1d,#8a5a2e 55%,#3d2616);color:#fbf3e6;box-shadow:0 4px 12px rgba(46,29,20,.3)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:none;color:var(--brown);box-shadow:none;border:1.5px solid var(--line);font-weight:500}
+.btn.sm{display:inline-block;width:auto;padding:7px 14px;font-size:13.5px;border-radius:999px}
+.btn.bad{background:var(--bad)}.btn.good{background:var(--good)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.names button{background:#fffdfa;border:1px solid var(--line);border-radius:12px;padding:8px 6px 9px;cursor:pointer;font:500 17px var(--display);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:5px}
+.names button img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#eadfd3}
+.names button small{font:400 11.5px var(--body);color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);background:#fffdfa;border-radius:999px;padding:8px 14px;font:500 15px var(--body);color:var(--ink);cursor:pointer}
+.chips button.on{background:#3d2616;color:#f3dfb6;border-color:#3d2616}
+.feed{display:flex;flex-direction:column}
+.item{padding:12px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.item:first-child{border-top:0}
+.item .l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.item .l img.av{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.item .l .t{margin-left:auto;color:var(--muted);font-size:12.5px}
+.item img.th{width:120px;height:120px;object-fit:cover;border-radius:12px;cursor:pointer;border:1px solid var(--line)}
+.co{background:#fbf3e4;border:1px solid #e6d3ae;border-radius:12px;padding:10px 12px;font-size:14.5px}
+.co.no{background:#fbeae6;border-color:#e3b5ac}.co.yes{background:#eef4e8;border-color:#bfd3b0}
+.co q{font-family:var(--display);font-size:17px;display:block;margin:4px 0}
+.rank{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.rank:first-of-type{border-top:0}
+.rank img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.rank .n{font-family:var(--display);font-size:20px}.rank .s{font-family:var(--display);font-size:24px;color:var(--brown)}
+.rank small{display:block;color:var(--muted);font:400 12.5px var(--body)}
+.alert{background:#fff4e0;border:2px solid var(--gold);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+.alert q{font-family:var(--display);font-size:20px;display:block;margin:6px 0 12px}
+.sheetbg{position:fixed;inset:0;background:rgba(20,12,8,.72);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:#fbf6ee;border-radius:22px 22px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-family:var(--display);font-weight:500;font-size:23px;margin:0;color:var(--brown)}
+.sheet img.full{width:100%;border-radius:14px}
+.prev{width:100%;max-height:260px;object-fit:cover;border-radius:14px}
+.toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#3d2616;color:#f3dfb6;border-radius:999px;padding:10px 20px;font-weight:700;z-index:20;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.win{text-align:center}
+.win img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #d9b77c}
+.win .nm{font-family:var(--display);font-size:40px;line-height:1.1}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer}
+details.who{border-top:1px solid var(--line);padding:9px 0}
+details.who summary{cursor:pointer;font-family:var(--display);font-size:19px}
+details.who li{margin:5px 0;font-size:14.5px}
+ul.rules{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px}
+</style></head><body>
+<div id="app"></div>
+<input id="file" type="file" accept="image/*" hidden>
+<script type="module">
+/* ---------- setup ---------- */
+const FIREBASE_CONFIG = {apiKey:"AIzaSyBsDM5M1Gbg1sRni1vqzUVN9AuYETB4J5U",authDomain:"nye-missions.firebaseapp.com",projectId:"nye-missions",storageBucket:"nye-missions.firebasestorage.app",messagingSenderId:"219574644482",appId:"1:219574644482:web:8e696fcb7d656628939c1b"};
+const Q = new URLSearchParams(location.search);
+const TEST = Q.has('test');
+const IS_HOST = Q.get('host') === 'pearls27';
+const NS = TEST ? 'test_' : 'nye_';
+// Tulum is UTC-5 all year. Open 6:30 PM, live 7:00 PM, lock 10:15 PM on Dec 31.
+const T_OPEN = Date.UTC(2026,11,31,23,30), T_LIVE = Date.UTC(2027,0,1,0,0), T_LOCK = Date.UTC(2027,0,1,3,15);
+const COOLDOWN = TEST ? 15e3 : 5*60e3;
+const MAX_CALLOUTS = 3;
+const PEOPLE = ['Meha','Sneha','Kajal','Shivani','Theresa','Elliot','Victoria','Max','Jay','Laura','Clif','Nikki'];
+const JUDGES = ['Meha','Sneha','Victoria','Theresa'];
+const pic = n => `https://mehas30intulum.github.io/p-${n==='Clif'?'cliff':n.toLowerCase()}.jpg`;
+const KIND = {know:'Get to know',dare:'Silly dare',sneaky:'Sneaky',photo:'Photo'};
+const LEVEL = {1:'Easy',3:'Medium',5:'Hard'};
+// these players are never dealt the loud, perform-for-the-room missions
+const GENTLE = ['Shivani','Kajal','Laura','Jay','Sneha'];
+// p = points, k = kind, w = how many people to name, fx = a fixed person, ph = needs a photo, not = never deal to
+const MISSIONS = [
+ {id:'e1',p:1,k:'know',w:1,t:'Find out what one person is leaving behind in 2026.'},
+ {id:'e2',p:1,k:'know',w:2,t:'Find two people who can name four of the six cats back home.'},
+ {id:'e3',p:1,k:'dare',w:1,t:"Compliment three people's pearls and get one of them to twirl."},
+ {id:'e4',p:1,k:'photo',ph:1,not:['Meha'],t:'Take a cute photo with the birthday girl.'},
+ {id:'e5',p:1,k:'photo',ph:1,t:"Get three different people's pearl jewelry into one photo."},
+ {id:'e6',p:1,k:'know',fx:'Elliot',t:"Get Elliot to tell you a random fact you didn't know."},
+ {id:'e7',p:1,k:'know',w:1,t:"Find out someone's one word for 2027."},
+ {id:'e8',p:1,k:'photo',ph:1,t:'Take a photo of two people wearing NYE headbands.'},
+ {id:'e9',loud:1,p:1,k:'dare',t:'Collect a high five from four different people in under a minute.'},
+ {id:'e10',p:1,k:'know',w:1,t:'Find someone who has been to Mexico before and get their best tip.'},
+ {id:'e11',p:1,k:'know',w:2,not:['Meha'],t:'Learn how two people from different friend groups each met Meha.'},
+ {id:'e12',p:1,k:'photo',ph:1,w:1,t:'Take a selfie with someone you only met on this trip.'},
+ {id:'m1',p:3,k:'sneaky',w:1,t:'Get someone to say "espresso martini" without saying it yourself.'},
+ {id:'m2',p:3,k:'sneaky',w:3,t:'Get three people to clink glasses with you without anyone saying "cheers".'},
+ {id:'m3',p:3,k:'dare',w:1,t:'Get someone you just met to play you at pool. First to sink two balls wins.'},
+ {id:'m4',p:3,k:'photo',ph:1,w:1,t:'Take a photo in the conversation pit with someone from a different friend group.'},
+ {id:'m5',p:3,k:'photo',ph:1,t:'Take a photo with exactly 11 balloons in it.'},
+ {id:'m6',p:3,k:'know',w:1,t:'Find out who ordered the rib eye without looking at the menus.'},
+ {id:'m7',p:3,k:'sneaky',w:1,t:'Get someone to show you a photo of their pet without asking to see it.'},
+ {id:'m8',loud:1,p:3,k:'dare',t:'Start a toast to something tiny, like the ice or the napkins, and get four people to join in.'},
+ {id:'m9',p:3,k:'sneaky',w:1,t:'Get someone to hum or sing a line of a song without asking them to.'},
+ {id:'m10',p:3,k:'know',w:3,t:"Find out three people's first concert."},
+ {id:'m11',p:3,k:'photo',ph:1,t:'Take a photo with the chef or the bartender. Ask nicely first.'},
+ {id:'m12',p:3,k:'sneaky',w:2,t:'Get two people to say "2027" in the same conversation without saying it yourself.'},
+ {id:'h1',p:5,k:'dare',fx:'Max',t:"Get Max to solve the Rubik's cube before dessert."},
+ {id:'h2',p:5,k:'photo',ph:1,t:"Get five people into one photo without telling them it's for a mission."},
+ {id:'h3',loud:1,p:5,k:'dare',t:'Start a song and get four people singing along.'},
+ {id:'h4',loud:1,p:5,k:'sneaky',w:3,t:'Get three people to copy your dance move without telling them to.'},
+ {id:'h5',p:5,k:'know',w:3,t:"Find one thing you have in common with three people from three different friend groups. Meha doesn't count."},
+ {id:'h6',p:5,k:'photo',ph:1,w:1,t:"Recreate someone's crew photo from the trip site, with them in it."},
+];
+const MBY = Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+
+/* ---------- storage: cloud when configured, this-device-only otherwise ---------- */
+function localStore(){
+  const key=k=>NS+k, subs=[];
+  const bc=('BroadcastChannel' in window)?new BroadcastChannel(NS+'bc'):null;
+  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(key(k)))??d}catch{return d}};
+  const emit=()=>subs.forEach(f=>f());
+  const write=(k,v)=>{localStorage.setItem(key(k),JSON.stringify(v));emit();bc&&bc.postMessage(1)};
+  if(bc)bc.onmessage=emit; addEventListener('storage',emit);
+  return {kind:'local',
+    watch(cb){const f=()=>cb({events:read('events',[]),players:read('players',{}),config:read('config',{}),synced:true});subs.push(f);f()},
+    async addEvent(ev){const a=read('events',[]);const id='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);a.push({...ev,id});write('events',a);return id},
+    async updateEvent(id,patch){write('events',read('events',[]).map(e=>e.id===id?{...e,...patch}:e))},
+    async setPlayer(n,patch){const p=read('players',{});p[n]={...(p[n]||{}),...patch};write('players',p)},
+    async setConfig(patch){write('config',{...read('config',{}),...patch})},
+    async putPhoto(id,data){try{localStorage.setItem(key('ph_'+id),data)}catch{}},
+    async getPhoto(id){return localStorage.getItem(key('ph_'+id))},
+    async wipe(){Object.keys(localStorage).filter(k=>k.startsWith(NS)&&k!==NS+'me').forEach(k=>localStorage.removeItem(k));emit();bc&&bc.postMessage(1)}
+  };
+}
+async function cloudStore(cfg){
+  const V='https://www.gstatic.com/firebasejs/10.14.1/';
+  const {initializeApp}=await import(V+'firebase-app.js');
+  const fs=await import(V+'firebase-firestore.js');
+  const app=initializeApp(cfg); let db;
+  try{db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache({tabManager:fs.persistentMultipleTabManager()})})}catch{db=fs.getFirestore(app)}
+  const col=n=>fs.collection(db,NS+n), doc=(n,id)=>fs.doc(db,NS+n,id);
+  const st={events:[],players:{},config:{}}; const oops=e=>console.warn('sync',e);
+  return {kind:'cloud',
+    watch(cb){
+      fs.onSnapshot(col('events'),s=>{st.events=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.ts-b.ts);cb(st)},oops);
+      fs.onSnapshot(col('players'),{includeMetadataChanges:true},s=>{st.players={};s.forEach(d=>st.players[d.id]=d.data());if(!s.metadata.fromCache)st.synced=true;cb(st)},oops);
+      fs.onSnapshot(doc('config','game'),d=>{st.config=d.data()||{};cb(st)},oops);
+    },
+    // writes are not awaited: they queue on the phone and sync when wifi is back
+    async addEvent(ev){const r=fs.doc(col('events'));fs.setDoc(r,ev).catch(oops);return r.id},
+    async updateEvent(id,patch){fs.setDoc(doc('events',id),patch,{merge:true}).catch(oops)},
+    async setPlayer(n,patch){fs.setDoc(doc('players',n),patch,{merge:true}).catch(oops)},
+    async setConfig(patch){fs.setDoc(doc('config','game'),patch,{merge:true}).catch(oops)},
+    async putPhoto(id,data){fs.setDoc(doc('photos',id),{data}).catch(oops)},
+    async getPhoto(id){try{const d=await fs.getDoc(doc('photos',id));return d.exists()?d.data().data:null}catch{return null}},
+    async wipe(){for(const n of ['events','players','photos','config']){const s=await fs.getDocs(col(n));await Promise.all(s.docs.map(d=>fs.deleteDoc(d.ref)))}}
+  };
+}
+
+/* ---------- state ---------- */
+const app=document.getElementById('app'), fileEl=document.getElementById('file');
+let S={events:[],players:{},config:{}}, store, last='';
+let DEV=localStorage.getItem('nye_device'); if(!DEV){DEV=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('nye_device',DEV)}
+let me=localStorage.getItem(NS+'me');
+const ui={tab:'mission',sheet:null,pick:[],photo:null,thumb:null,busy:false,toast:null};
+const photoCache={};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clock=ts=>new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+
+function phase(){
+  const c=S.config,n=Date.now();
+  if(c.locked) return 'locked';
+  if(TEST) return c.paused?'paused':'live';
+  if(n<T_OPEN) return 'closed';
+  if(n<T_LIVE) return 'lobby';
+  if(n>=T_LOCK&&!c.extended) return 'locked';
+  return c.paused?'paused':'live';
+}
+function derive(){
+  const ev=S.events.filter(e=>!e.void);
+  const dones=ev.filter(e=>e.type==='done'), callouts=ev.filter(e=>e.type==='callout');
+  const coBy={}; callouts.forEach(c=>coBy[c.target]=c);
+  const score={},count={},lastTs={}; PEOPLE.forEach(p=>{score[p]=0;count[p]=0;lastTs[p]=0});
+  dones.forEach(d=>{const c=coBy[d.id];
+    if(c&&c.verdict==='no') score[d.player]-=1;
+    else{score[d.player]+=d.pts;count[d.player]++;lastTs[d.player]=Math.max(lastTs[d.player],d.ts)}
+    if(c&&c.verdict==='yes') score[c.caller]-=1;
+  });
+  const joined=PEOPLE.filter(p=>S.players[p]&&S.players[p].device);
+  const rank=joined.slice().sort((a,b)=>score[b]-score[a]||lastTs[a]-lastTs[b]);
+  return {dones,callouts,coBy,score,count,rank};
+}
+const mineOk=()=>me&&S.players[me]&&S.players[me].device===DEV;
+
+/* ---------- dealing ---------- */
+function pickMission(){
+  const mine=S.events.filter(e=>!e.void&&e.player===me);
+  const done=new Set(mine.filter(e=>e.type==='done').map(e=>e.mid)), skipped=new Set(mine.filter(e=>e.type==='skip').map(e=>e.mid));
+  const held=new Set(Object.entries(S.players).filter(([n,p])=>n!==me&&p.current).map(([,p])=>p.current.id));
+  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!(m.loud&&GENTLE.includes(me));
+  let pool=MISSIONS.filter(m=>ok(m)&&!skipped.has(m.id)&&!held.has(m.id));
+  if(!done.size&&!skipped.size){const easy=pool.filter(m=>m.p===1);if(easy.length)pool=easy}
+  if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&!held.has(m.id));
+  if(!pool.length) pool=MISSIONS.filter(ok);
+  if(!pool.length) return null;
+  const uses={}; S.events.forEach(e=>{if(e.type==='done'&&!e.void)uses[e.mid]=(uses[e.mid]||0)+1});
+  const min=Math.min(...pool.map(m=>uses[m.id]||0)); pool=pool.filter(m=>(uses[m.id]||0)===min);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function tick(){
+  // heal: this phone has a name but the claim never reached the server
+  if(me&&S.synced&&!S.players[me]) store.setPlayer(me,{device:DEV,joinedAt:Date.now()});
+  if(!mineOk()||phase()!=='live') return;
+  const p=S.players[me];
+  if(p.current||(p.nextAt||0)>Date.now()) return;
+  const m=pickMission(); if(!m) return;
+  store.setPlayer(me,{current:{id:m.id,since:Date.now()}});
+}
+
+/* ---------- views ---------- */
+function header(){
+  return `<div class="top"><h1>NYE Missions</h1>${me?`<div class="who"><b>${me}</b><img src="${pic(me)}" alt=""></div>`:''}</div>`+
+    (TEST?`<div class="testbar">Test game. 15 second waits. Nothing here counts on the night.</div>`:'')+
+    (store.kind==='local'?`<div class="testbar">Not connected yet: this copy only works on this one device.</div>`:'');
+}
+function closedView(){
+  return `<div class="top"><h1>NYE Missions</h1></div><div class="card" style="text-align:center"><div class="eyebrow">Not yet</div><h2>Come back on New Year's Eve</h2><p>This opens at 6:30 PM on December 31.</p></div>`;
+}
+function pickView(){
+  return `<div class="card"><div class="eyebrow">Step one</div><h2>Who are you?</h2><div class="names">${PEOPLE.map(n=>{
+    const taken=S.players[n]&&S.players[n].device&&S.players[n].device!==DEV;
+    return `<button data-a="claim" data-n="${n}"><img src="${pic(n)}" alt="">${n}${taken?'<small>playing</small>':''}</button>`}).join('')}</div></div>`;
+}
+function tabsView(D){
+  const pend=D.callouts.filter(c=>!c.verdict).length;
+  const t=[['mission','Mission'],['feed','Feed'],['scores','Scores'],['rules','Rules']]; if(IS_HOST)t.push(['host','Host']);
+  return `<div class="tabs">${t.map(([k,l])=>`<button data-a="tab" data-t="${k}" class="${ui.tab===k?'on':''}">${l}${k==='feed'&&pend?`<i>${pend}</i>`:''}</button>`).join('')}</div>`;
+}
+function missionView(ph,D){
+  if(ph==='lobby') return `<div class="card mission"><div class="eyebrow">You're in, ${me}</div><h2>Missions go live at 7:00</h2><div class="big" data-until="${T_LIVE}"></div><p class="muted" style="margin-top:12px">Keep this page open. Read the rules while you wait.</p></div>`;
+  if(ph==='paused') return `<div class="card mission"><div class="eyebrow">Paused</div><h2>Hang tight</h2><p>The game is paused for a minute.</p></div>`;
+  const p=S.players[me]||{}, m=p.current&&MBY[p.current.id];
+  const mine=`<p class="muted" style="margin:14px 0 0">You have ${D.score[me]} point${D.score[me]===1?'':'s'} from ${D.count[me]} mission${D.count[me]===1?'':'s'}.</p>`;
+  if(m) return `<div class="card mission"><div class="eyebrow">${KIND[m.k]} · your secret mission</div><div class="txt">${esc(m.t)}</div><p><span class="pts">${LEVEL[m.p]} · ${m.p} point${m.p>1?'s':''}</span></p><div class="stack" style="margin-top:18px"><button class="btn" data-a="open-done">I did it</button><button class="btn ghost" data-a="open-skip">Skip this one</button></div>${mine}</div>`;
+  if((p.nextAt||0)>Date.now()) return `<div class="card mission"><div class="eyebrow">Next mission in</div><div class="big" data-until="${p.nextAt}"></div><p class="muted" style="margin-top:12px">Go enjoy the party. It unlocks by itself.</p>${mine}</div>`;
+  if(!pickMission()) return `<div class="card mission"><h2>You finished every mission</h2><p>Nothing left to deal. Legend.</p>${mine}</div>`;
+  return `<div class="card mission"><p>Dealing your mission…</p></div>`;
+}
+function coBox(d,c,D){
+  const m=MBY[d.mid];
+  if(!c.verdict) return `<div class="co">Called out by <b>${c.caller}</b>. The mission was:<q>${esc(m.t)}</q>Waiting on ${list(c.judges)} to say if it happened.</div>`;
+  if(c.verdict==='yes') return `<div class="co yes">Called out by <b>${c.caller}</b>:<q>${esc(m.t)}</q><b>${c.by}</b> says it happened. ${d.player} keeps the points and ${c.caller} loses 1.</div>`;
+  return `<div class="co no">Called out by <b>${c.caller}</b>:<q>${esc(m.t)}</q><b>${c.by}</b> says it didn't happen. ${d.player} loses the points and 1 more.</div>`;
+}
+function feedItem(d,D,opts={}){
+  const c=D.coBy[d.id], m=MBY[d.mid];
+  const myCalls=D.callouts.filter(x=>x.caller===me).length;
+  let h=`<div class="item"><div class="l"><img class="av" src="${pic(d.player)}" alt=""><span><b>${d.player}</b> finished a mission</span><span class="pts">+${d.pts}</span><span class="t">${clock(d.ts)}</span></div>`;
+  if(opts.reveal&&!c) h+=`<div class="muted">${esc(m.t)}${d.with&&d.with.length?` With ${list(d.with)}.`:''}</div>`;
+  if(d.thumb) h+=`<img class="th" src="${d.thumb}" alt="Photo from ${d.player}" data-a="photo" data-id="${d.id}">`;
+  if(c) h+=coBox(d,c,D);
+  const acts=[];
+  if(!opts.reveal&&!c&&!m.ph&&me&&d.player!==me&&phase()==='live'&&myCalls<MAX_CALLOUTS) acts.push(`<button class="btn ghost sm" data-a="open-callout" data-id="${d.id}">Call out</button>`);
+  if(!opts.reveal&&d.thumb&&d.player===me) acts.push(`<button class="btn ghost sm" data-a="del-photo" data-id="${d.id}">Remove my photo</button>`);
+  if(acts.length) h+=`<div>${acts.join(' ')}</div>`;
+  return h+`</div>`;
+}
+function feedView(D){
+  const items=D.dones.slice().reverse();
+  return `<div class="card"><h2>Feed</h2>${items.length?`<div class="feed">${items.map(d=>feedItem(d,D)).join('')}</div>`:`<p class="muted">Nobody has finished a mission yet. Be the first.</p>`}</div>`;
+}
+function rankRows(D,final){
+  if(!D.rank.length) return `<p class="muted">Nobody has joined yet.</p>`;
+  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · leads the midnight countdown':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
+}
+function scoresView(D){return `<div class="card"><h2>Scores</h2>${rankRows(D)}</div>`}
+function rulesView(){
+  return `<div class="card"><h2>Rules</h2><ul class="rules">
+  <li>You get one secret mission at a time. Do it, then tap "I did it". It's the honor system.</li>
+  <li>Easy is 1 point, medium is 3, hard is 5. Most points at 10:15 wins the prize.</li>
+  <li>After every done or skip there's a 5 minute wait before your next mission.</li>
+  <li>Skip anything you don't want to do. Skipping costs nothing.</li>
+  <li>Keep your mission secret. The feed shows that you scored, not what the mission was.</li>
+  <li>Photo missions need a photo. Everyone sees it in the feed. The photo is the proof, so photo missions can't be called out.</li>
+  <li>Think someone tapped done without doing it? Call them out in the feed. Everyone then sees what their mission was, and the people it involved say yes or no.</li>
+  <li>If they say no: the person who claimed it gets nothing for that mission and loses 1 extra point. If they say yes: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
+  <li>No mission needs you to eat, drink or leave the villa.</li>
+  <li>At 10:15 everything locks and we reveal who had which mission. Last place leads the midnight countdown.</li>
+  </ul></div>`;
+}
+function verdictBanners(D){
+  return D.callouts.filter(c=>!c.verdict&&c.judges.includes(me)).map(c=>{
+    const d=D.dones.find(x=>x.id===c.target); if(!d) return '';
+    return `<div class="alert"><div class="eyebrow">You're the judge</div><b>${c.caller}</b> called out <b>${d.player}</b>. The mission was:<q>${esc(MBY[d.mid].t)}</q><div class="row2"><button class="btn good" data-a="verdict" data-id="${c.id}" data-v="yes">Yes, it happened</button><button class="btn bad" data-a="verdict" data-id="${c.id}" data-v="no">No, it didn't</button></div></div>`}).join('');
+}
+function revealView(D){
+  const w=D.rank[0]; let h='';
+  h+=w?`<div class="card win"><div class="eyebrow">The winner</div><img src="${pic(w)}" alt=""><div class="nm">${w}</div><p>${D.score[w]} points from ${D.count[w]} missions</p></div>`:`<div class="card win"><h2>Game over</h2><p>Nobody played this round.</p></div>`;
+  h+=`<div class="card"><h2>Final scores</h2>${rankRows(D,true)}</div>`;
+  h+=`<div class="card"><h2>Who had what</h2>${D.rank.map(n=>{const ds=D.dones.filter(d=>d.player===n);
+    return `<details class="who"><summary>${n} · ${D.score[n]}</summary><ul>${ds.map(d=>{const c=D.coBy[d.id];return `<li>${esc(MBY[d.mid].t)}${d.with&&d.with.length?` <span class="muted">With ${list(d.with)}.</span>`:''} ${c&&c.verdict==='no'?'<b>Busted.</b>':`<b>+${d.pts}</b>`}</li>`}).join('')||'<li class="muted">No missions finished.</li>'}</ul></details>`}).join('')}</div>`;
+  const pics=D.dones.filter(d=>d.thumb);
+  if(pics.length) h+=`<div class="card"><h2>Photos</h2><div class="gal">${pics.map(d=>`<img src="${d.thumb}" alt="Photo from ${d.player}" data-a="photo" data-id="${d.id}">`).join('')}</div></div>`;
+  return h;
+}
+function hostView(D){
+  const c=S.config;
+  return `<div class="card"><h2>Host controls</h2><div class="stack">
+   <div class="row2"><button class="btn ghost" data-a="h-pause">${c.paused?'Resume game':'Pause game'}</button><button class="btn ghost" data-a="h-lock">${phase()==='locked'?'Reopen game':'Lock and reveal now'}</button></div>
+   ${TEST?`<button class="btn bad" data-a="h-wipe">Wipe the test game</button>`:''}
+   <div class="eyebrow" style="margin-top:8px">Free up a name</div><div class="chips">${PEOPLE.filter(n=>S.players[n]&&S.players[n].device).map(n=>`<button data-a="h-reset" data-n="${n}">${n}</button>`).join('')||'<span class="muted">Nobody has joined.</span>'}</div>
+   <div class="eyebrow" style="margin-top:8px">Undo a point</div>
+   ${D.dones.slice().reverse().map(d=>`<div class="item"><div class="l"><span><b>${d.player}</b> +${d.pts}</span><span class="t">${clock(d.ts)}</span></div><div><button class="btn ghost sm" data-a="h-void" data-id="${d.id}">Undo</button> ${d.thumb?`<button class="btn ghost sm" data-a="del-photo" data-id="${d.id}">Delete photo</button>`:''}</div></div>`).join('')||'<span class="muted">Nothing to undo.</span>'}
+  </div></div>`;
+}
+function sheetView(D){
+  const s=ui.sheet; if(!s) return '';
+  let h='';
+  if(s==='done'){
+    const p=S.players[me]||{}, m=p.current&&MBY[p.current.id]; if(!m){ui.sheet=null;return ''}
+    const need=m.fx?0:(m.w||0), ok=(!m.ph||ui.photo)&&ui.pick.length>=need&&!ui.busy;
+    h=`<h2>Nice. Score it?</h2><p style="margin:0">${esc(m.t)}</p>`;
+    if(m.ph) h+=(ui.photo?`<img class="prev" src="${ui.photo}" alt="Your photo"><button class="btn ghost" data-a="add-photo">Pick a different photo</button>`:`<button class="btn ghost" data-a="add-photo">${ui.busy?'Loading photo…':'Add the photo'}</button>`)+`<p class="muted" style="margin:0">Everyone will see this photo in the feed.</p>`;
+    if(need) h+=`<div><div class="eyebrow" style="margin-bottom:8px">Who was it with? Pick ${need}</div><div class="chips">${PEOPLE.filter(n=>n!==me).map(n=>`<button data-a="pick" data-n="${n}" class="${ui.pick.includes(n)?'on':''}">${n}</button>`).join('')}</div></div>`;
+    h+=`<button class="btn" data-a="done" ${ok?'':'disabled'}>Yes, I did it. +${m.p}</button><button class="btn ghost" data-a="close">Not yet</button>`;
+  }else if(s==='skip'){
+    h=`<h2>Skip this mission?</h2><p style="margin:0">No penalty. Your next one unlocks after the wait.</p><button class="btn" data-a="skip">Skip it</button><button class="btn ghost" data-a="close">Keep it</button>`;
+  }else if(s.startsWith('callout:')){
+    const d=D.dones.find(x=>x.id===s.slice(8)); if(!d){ui.sheet=null;return ''}
+    const j=judgesFor(d,me);
+    h=`<h2>Call out ${d.player}?</h2><p style="margin:0">Everyone will see what the mission was. ${list(j)} will say if it really happened.</p><p style="margin:0">If they say no, ${d.player} gets nothing for it and loses 1 more. If they say yes, you lose 1.</p><button class="btn bad" data-a="callout" data-id="${d.id}">Call it out</button><button class="btn ghost" data-a="close">Never mind</button>`;
+  }else if(s.startsWith('switch:')){
+    const n=s.slice(7);
+    h=`<h2>${n} is already playing</h2><p style="margin:0">Someone picked ${n} on another phone or browser. If that was you, move your game here. Your points come with you.</p><button class="btn" data-a="claim-force" data-n="${n}">I'm ${n}. Move me here</button><button class="btn ghost" data-a="close">Go back</button>`;
+  }else if(s.startsWith('photo:')){
+    const id=s.slice(6), d=D.dones.find(x=>x.id===id);
+    h=`<img class="full" src="${photoCache[id]||(d&&d.thumb)||''}" alt=""><p class="muted" style="margin:0">${d?`${d.player} · ${clock(d.ts)}`:''}</p><button class="btn ghost" data-a="close">Close</button>`;
+  }
+  return `<div class="sheetbg" data-a="bg"><div class="sheet">${h}</div></div>`;
+}
+function render(){
+  if(me&&S.players[me]&&S.players[me].device!==DEV){me=null;localStorage.removeItem(NS+'me')}
+  const ph=phase(), D=derive(); let h='';
+  if(ph==='closed'&&!IS_HOST) h=closedView();
+  else{
+    h=header();
+    if(!me) h+=(ph==='locked'?revealView(D):pickView())+(IS_HOST?hostView(D):'');
+    else if(ph==='locked') h+=verdictBanners(D)+revealView(D)+(IS_HOST?hostView(D):'');
+    else h+=verdictBanners(D)+tabsView(D)+({mission:()=>missionView(ph,D),feed:()=>feedView(D),scores:()=>scoresView(D),rules:rulesView,host:()=>hostView(D)}[ui.tab]||rulesView)();
+    h+=sheetView(D);
+    if(ui.toast) h+=`<div class="toast">${ui.toast}</div>`;
+  }
+  if(h!==last){app.innerHTML=h;last=h}
+  paintClocks();
+}
+function paintClocks(){
+  let hit=false;
+  document.querySelectorAll('[data-until]').forEach(el=>{
+    const s=Math.max(0,Math.ceil((+el.dataset.until-Date.now())/1000)); if(s<=0)hit=true;
+    const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=String(s%60).padStart(2,'0');
+    el.textContent=hh?`${hh}:${String(mm).padStart(2,'0')}:${ss}`:`${mm}:${ss}`;
+  });
+  return hit;
+}
+function toast(t){ui.toast=t;render();setTimeout(()=>{ui.toast=null;render()},2200)}
+
+/* ---------- actions ---------- */
+function judgesFor(d,caller){
+  const j=(d.with||[]).filter(n=>n!==caller&&n!==d.player);
+  return j.length?j:[JUDGES.find(n=>n!==caller&&n!==d.player)];
+}
+function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
+  img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};
+  img.onerror=rej;img.src=u})}
+fileEl.addEventListener('change',async()=>{
+  const f=fileEl.files[0]; fileEl.value=''; if(!f) return;
+  ui.busy=true;render();
+  try{ui.photo=await shrink(f,1100,.72);ui.thumb=await shrink(f,240,.6)}catch{toast("That photo didn't load. Try another.")}
+  ui.busy=false;render();
+});
+function claim(n){me=n;localStorage.setItem(NS+'me',n);store.setPlayer(n,{device:DEV,joinedAt:Date.now()});ui.sheet=null;ui.tab='mission';render();tick()}
+const A={
+  tab:e=>{ui.tab=e.dataset.t},
+  close:()=>{ui.sheet=null},
+  bg:(e,ev)=>{if(ev.target===e)ui.sheet=null},
+  claim:e=>{const n=e.dataset.n,p=S.players[n];if(p&&p.device&&p.device!==DEV)ui.sheet='switch:'+n;else claim(n)},
+  'claim-force':e=>claim(e.dataset.n),
+  'open-done':()=>{ui.sheet='done';ui.pick=[];ui.photo=ui.thumb=null},
+  'open-skip':()=>{ui.sheet='skip'},
+  'add-photo':()=>fileEl.click(),
+  pick:e=>{const n=e.dataset.n,i=ui.pick.indexOf(n);i>=0?ui.pick.splice(i,1):ui.pick.push(n)},
+  done:async()=>{
+    const p=S.players[me],m=p&&p.current&&MBY[p.current.id]; if(!m||phase()!=='live') return;
+    const ev={type:'done',player:me,mid:m.id,pts:m.p,with:m.fx?[m.fx]:ui.pick.slice(),ts:Date.now()};
+    if(m.ph) ev.thumb=ui.thumb;
+    const photo=ui.photo; ui.sheet=null;ui.pick=[];ui.photo=ui.thumb=null;
+    const id=await store.addEvent(ev); if(photo){photoCache[id]=photo;store.putPhoto(id,photo)}
+    store.setPlayer(me,{current:null,nextAt:Date.now()+COOLDOWN});
+    toast(`+${m.p} for ${me}`);
+  },
+  skip:async()=>{
+    const p=S.players[me]; if(!p||!p.current) return;
+    ui.sheet=null; await store.addEvent({type:'skip',player:me,mid:p.current.id,ts:Date.now()});
+    store.setPlayer(me,{current:null,nextAt:Date.now()+COOLDOWN});
+  },
+  'open-callout':e=>{ui.sheet='callout:'+e.dataset.id},
+  callout:async e=>{
+    const D=derive(),d=D.dones.find(x=>x.id===e.dataset.id); ui.sheet=null; if(!d||D.coBy[d.id]) return;
+    await store.addEvent({type:'callout',target:d.id,caller:me,judges:judgesFor(d,me),verdict:null,ts:Date.now()});
+  },
+  verdict:e=>store.updateEvent(e.dataset.id,{verdict:e.dataset.v,by:me}),
+  photo:async e=>{const id=e.dataset.id;ui.sheet='photo:'+id;if(!photoCache[id]){const p=await store.getPhoto(id);if(p){photoCache[id]=p;render()}}},
+  'del-photo':e=>{const id=e.dataset.id;delete photoCache[id];store.updateEvent(id,{thumb:null});store.putPhoto(id,'')},
+  'h-pause':()=>store.setConfig({paused:!S.config.paused}),
+  'h-lock':()=>phase()==='locked'?store.setConfig({locked:false,extended:true}):store.setConfig({locked:true}),
+  'h-void':e=>store.updateEvent(e.dataset.id,{void:true}),
+  'h-reset':e=>store.setPlayer(e.dataset.n,{device:''}),
+  'h-wipe':async()=>{await store.wipe()},
+};
+document.addEventListener('click',async ev=>{
+  const el=ev.target.closest('[data-a]'); if(!el||el.disabled) return;
+  const f=A[el.dataset.a]; if(!f) return;
+  await f(el,ev); render();
+});
+
+/* ---------- go ---------- */
+try{store=FIREBASE_CONFIG?await cloudStore(FIREBASE_CONFIG):localStore()}catch(e){console.warn(e);store=localStore()}
+store.watch(s=>{S=s;render();tick()});
+setInterval(()=>{if(paintClocks()){tick();render()}else if(phase()!==render.ph){render.ph=phase();render();tick()}},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tick()}});
+</script>
+</body></html>
