@@ -369,6 +369,8 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
 .legend a{color:inherit;font-weight:700}
 .phonelist .pp a[href^="tel"]{display:none}.phonelist .pp a[href^="sms"]{display:block;position:absolute;inset:0;margin:0;padding:0;opacity:0;border-radius:10px}
 .more.grocery{margin-top:18px}.more.grocery li{color:var(--muted)}.more.grocery li b{width:auto;margin-right:6px}
+.more.grocery .checks{margin-top:8px;gap:2px;font-size:13px}.more.grocery .checks label{padding:3px 0;font-size:13px}.more.grocery .checks input{width:14px;height:14px}
+.more.grocery .checks label{gap:8px}.more.grocery .checks input{border-radius:4px}.more.grocery .checks input:checked::after{width:4px;height:7px;border-width:0 2px 2px 0}
 </style></head><body>
 
 <div class="wrap">
@@ -564,7 +566,7 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
       <label><input type="checkbox" data-k="pq9"><span>Any meds you need</span></label>
       <label><input type="checkbox" data-k="pq10"><span>A light layer for evenings</span></label>
     </div>
-    <details class="more grocery"><summary>🛒 La Comer run</summary><p>Wed 12/30, Nikki + Clif with the driver. We split it on Venmo.</p><ul><li><b>Drinks</b> Beer + seltzers · cheap white wine (no Pinot) · small bottles of mezcal, rum, gin and tequila · vodka if you want · limes + salt · ice</li><li><b>Snacks</b> Tortilla chips + fresh salsa + guac · ceviche or dips that look good · cheese + ham + crackers · nuts + fruit</li><li><b>Other</b> OFF Deep Woods bug spray (green can) + the plug-in mosquito kind · OFF outdoor candles · a small lighter · disposable cups · 2 decks of cards · Balzaretti full-length mirror · Select Sound Equinox BT2008 speaker</li></ul></details>
+    <details class="more grocery"><summary>🛒 La Comer run</summary><p>Wed 12/30, Nikki + Clif with the driver.</p><div class="checks"><label><input type="checkbox" data-k="gr0"><span>Beer + seltzers</span></label><label><input type="checkbox" data-k="gr1"><span>White wine</span></label><label><input type="checkbox" data-k="gr2"><span>Small bottles of whatever spirits</span></label><label><input type="checkbox" data-k="gr3"><span>Limes + salt</span></label><label><input type="checkbox" data-k="gr4"><span>Ice</span></label><label><input type="checkbox" data-k="gr5"><span>Tortilla chips + fresh salsa + guac</span></label><label><input type="checkbox" data-k="gr6"><span>Ceviche or dips that look good</span></label><label><input type="checkbox" data-k="gr7"><span>Cheese + ham + crackers</span></label><label><input type="checkbox" data-k="gr8"><span>Nuts + fruit</span></label><label><input type="checkbox" data-k="gr9"><span>OFF Deep Woods bug spray (green can) + the plug-in mosquito kind</span></label><label><input type="checkbox" data-k="gr10"><span>A small lighter</span></label><label><input type="checkbox" data-k="gr11"><span>Disposable cups</span></label><label><input type="checkbox" data-k="gr12"><span>Cheap full-length mirror</span></label><label><input type="checkbox" data-k="gr13"><span>Select Sound Equinox BT2008 speaker</span></label></div></details>
   </section>
 
 </div>
@@ -575,8 +577,10 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
   var start=new Date(2026,11,30), now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   var d=Math.round((start-today)/86400000), n=document.getElementById('days'), l=document.getElementById('days-label');
   if(d>1){n.textContent=d;l.textContent='days to go';}
-  else if(d===1){n.textContent='1';l.textContent='day to go';}
-  else{n.textContent='Hola';l.textContent='we made it';}
+  else{var h=Math.ceil((Date.UTC(2026,11,30,22,0)-now)/3600000);
+    if(h>=24){var r=h-24;n.textContent='1';l.textContent='day'+(r?' '+r+(r===1?' hr':' hrs'):'')+' to go';}
+    else if(h>0){n.textContent=h;l.textContent=h===1?'hour to go':'hours to go';}
+    else{n.textContent='Hola';l.textContent='we made it';}}
 })();
 // Packing list checkboxes remember themselves on this device
 (function(){
