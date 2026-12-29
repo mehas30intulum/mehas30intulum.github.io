@@ -16,7 +16,7 @@ body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-heigh
 #app{max-width:520px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 14px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f6ecdf}
 .top h1{font-family:var(--display);font-weight:500;font-size:26px;margin:0;letter-spacing:.02em}
-.top .who{display:flex;align-items:center;gap:8px;font-size:14px}
+.top .who{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:14px}
 .top .who img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid #e9cfa0}
 .top .who b{font-family:var(--display);font-size:20px;font-weight:500}
 .testbar{background:#e9cfa0;color:#3d2616;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:500;text-align:center}
@@ -368,7 +368,7 @@ function tick(){
 
 /* ---------- views ---------- */
 function header(){
-  return `<div class="top"><h1>NYE Missions</h1>${me?`<div class="who"><b>${me}</b><img src="${pic(me)}" alt=""></div>`:''}</div>`+
+  return `<div class="top"><h1>NYE Missions</h1>${me?`<div class="who" data-a="open-me" role="button" aria-label="Switch name"><b>${me}</b><img src="${pic(me)}" alt=""></div>`:''}</div>`+
     (TEST?`<div class="testbar">Test game. 15 second waits. Nothing here counts on the night.</div>`:'')+
     (store.kind==='local'?`<div class="testbar">Not connected yet: this copy only works on this one device.</div>`:'');
 }
@@ -475,6 +475,8 @@ function sheetView(D){
     h=`<h2>Nice. Score it?</h2><p style="margin:0">${esc(fill(m,p.current.t))}</p>`;
     if(m.ph) h+=(ui.photo?`<img class="prev" src="${ui.photo}" alt="Your photo"><button class="btn ghost" data-a="add-photo">Pick a different photo</button>`:`<button class="btn ghost" data-a="add-photo">${ui.busy?'Loading photo…':'Add the photo'}</button>`)+`<p class="muted" style="margin:0">Everyone will see this photo in the feed.</p>`;
     h+=`<button class="btn" data-a="done" ${ok?'':'disabled'}>Yes, I did it. +${m.p}</button><button class="btn ghost" data-a="close">Not yet</button>`;
+  }else if(s==='me'){
+    h=`<h2>Not ${me}?</h2><p style="margin:0">If you tapped the wrong name, switch here. Any points scored as ${me} stay with ${me}.</p><button class="btn" data-a="leave">Pick a different name</button><button class="btn ghost" data-a="close">I'm ${me}, go back</button>`;
   }else if(s==='skip'){
     h=`<h2>Skip this mission?</h2><p style="margin:0">No penalty. Your next one unlocks after the wait.</p><button class="btn" data-a="skip">Skip it</button><button class="btn ghost" data-a="close">Keep it</button>`;
   }else if(s.startsWith('callout:')){
@@ -540,6 +542,8 @@ const A={
   'claim-force':e=>claim(e.dataset.n),
   'open-done':()=>{ui.sheet='done';ui.pick=[];ui.photo=ui.thumb=null},
   'open-skip':()=>{ui.sheet='skip'},
+  'open-me':()=>{ui.sheet='me'},
+  leave:()=>{store.setPlayer(me,{device:'',current:null});localStorage.removeItem(NS+'me');me=null;ui.sheet=null;ui.tab='mission'},
   'add-photo':()=>fileEl.click(),
   'drop-photo':()=>{ui.photo=ui.thumb=null},
   pick:e=>{const n=e.dataset.n,i=ui.pick.indexOf(n);i>=0?ui.pick.splice(i,1):ui.pick.push(n)},
