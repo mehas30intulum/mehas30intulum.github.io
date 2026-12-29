@@ -125,11 +125,11 @@ const MISSIONS = [
  {id:'m8',loud:1,p:3,k:'dare',t:'Start a toast to something tiny, like the ice or the napkins, and get four people to join in.'},
  {id:'m9',p:3,k:'sneaky',w:1,t:'Get someone to hum or sing a line of a song without asking them to.'},
  {id:'m10',p:3,k:'know',w:3,t:"Find out three people's first concert."},
- {id:'m11',p:3,k:'photo',ph:1,t:'Take a photo with the chef or the bartender. Ask nicely first.'},
+ {id:'m11',p:1,k:'photo',ph:1,t:'Take a photo with the chef. Ask nicely first.'},
  {id:'m12',p:3,k:'sneaky',w:2,t:'Get two people to say "2027" in the same conversation without saying it yourself.'},
- {id:'h1',p:5,k:'dare',fx:'Max',t:"Get Max to solve the Rubik's cube before dessert."},
+ {id:'h1',p:5,k:'dare',fx:'Max',early:1,until:Date.UTC(2027,0,1,1,45),t:"Get Max to solve the Rubik's cube before dessert."},
  {id:'h2',p:5,k:'photo',ph:1,t:"Get five people into one photo without telling them it's for a mission."},
- {id:'h3',loud:1,p:5,k:'dare',t:'Start a song and get four people singing along.'},
+ {id:'h3',loud:1,p:5,k:'dare',w:2,t:'Play a song out loud and get two people singing along.'},
  {id:'h4',loud:1,p:5,k:'sneaky',w:3,t:'Get three people to copy your dance move without telling them to.'},
  {id:'h5',p:5,k:'know',w:3,t:"Find one thing you have in common with three people from three different friend groups. Meha doesn't count."},
  {id:'h6',p:5,k:'photo',ph:1,w:1,t:"Recreate someone's crew photo from the trip site, with them in it."},
@@ -189,7 +189,6 @@ const MISSIONS = [
  {id:'m32',p:3,k:'sneaky',w:1,t:'Get someone to say "happy new year" to you before you say it.'},
  {id:'m33',loud:1,p:3,k:'dare',w:1,t:"Narrate someone's pool shot like a sports announcer."},
  {id:'m34',p:3,k:'dare',fx:'Elliot',t:'Start a friendly debate with Elliot: is a hot dog a sandwich?'},
- {id:'m35',p:3,k:'know',w:1,t:'Find out the story behind a piece of jewelry someone is wearing.'},
  {id:'m36',p:3,k:'photo',ph:1,w:1,t:'Recreate a famous movie pose with someone and get the photo.'},
  {id:'m37',p:3,k:'sneaky',w:1,t:'Get someone to offer to take your photo without asking them.'},
  {id:'m38',p:3,k:'know',w:2,t:'Find two people who can each tell you one thing they learned in 2026.'},
@@ -203,14 +202,31 @@ const MISSIONS = [
  {id:'h10',p:5,k:'sneaky',w:3,t:'Get three different people to compliment your outfit without fishing for it.'},
  {id:'h11',p:5,k:'photo',ph:1,t:'Take a photo with exactly seven people in it, all doing the same pose.'},
  {id:'h12',p:5,k:'dare',w:2,t:'Get two people from different friend groups to play each other at pool. First to sink two balls wins.'},
- {id:'h13',p:5,k:'photo',ph:1,w:2,t:'Get two people to swap an accessory, then take their photo.'},
+ {id:'h13',p:5,k:'photo',ph:1,w:1,t:'Swap an accessory with someone and take a photo together wearing them.'},
  {id:'h14',loud:1,p:5,k:'dare',w:1,t:'Give a ten second toast to the chef and get the table to cheer.'},
- {id:'h15',p:5,k:'know',w:1,not:['Meha'],t:"Get someone to tell you a sweet story about Meha that you've never heard."},
  {id:'h16',p:5,k:'sneaky',w:3,t:'Get three people to say "cheers" to you without you saying it first.'},
- {id:'h17',p:5,k:'photo',ph:1,t:'Take a photo with the chef, the bartender and at least two guests in it. Ask nicely first.'},
  {id:'h18',p:5,k:'sneaky',w:1,t:'Get someone to tell you what their secret mission is.'},
- {id:'h19',loud:1,p:5,k:'dare',w:1,not:['Meha'],t:'Get one other person to sing happy birthday to Meha with you, just the two of you.'},
  {id:'h20',p:5,k:'know',w:3,t:'Collect three different facts about Tulum from three different people.'},
+ {id:'e47',p:1,k:'photo',ph:1,t:'Take a photo with the bartender. Ask nicely first.'},
+ {id:'e48',p:1,k:'know',w:1,t:'Find someone whose favorite cuisine is the same as yours.'},
+ {id:'e49',p:1,k:'dare',w:1,t:'Do a full pearl-clutching gasp in the middle of a conversation.'},
+ {id:'m43',p:3,k:'dare',w:1,t:'Get someone to spell "chimichurri" out loud. No phones, no menu.'},
+ {id:'m44',p:3,k:'know',w:1,t:"Get someone to make a New Year's resolution that only makes sense in Tulum."},
+ {id:'m45',p:3,k:'photo',ph:1,w:2,t:"Take a photo with two people you've hung out with fewer than three times."},
+ {id:'m46',loud:1,p:3,k:'dare',w:2,t:'Give two people a 30 second infomercial for the conversation pit.'},
+ {id:'m47',p:3,k:'sneaky',w:1,t:'Get someone to say "what?" three times in a row.'},
+ {id:'m48',p:3,k:'sneaky',w:1,t:'Get someone to read a menu description out loud in a dramatic voice.'},
+ {id:'m49',p:3,k:'sneaky',w:1,t:"Get someone to explain the rules of pool to you like you've never seen a pool table."},
+ {id:'m50',p:3,k:'sneaky',w:1,t:'Have a whole conversation using only questions, without getting caught.'},
+ {id:'m51',p:3,k:'sneaky',w:1,t:'Convince someone that one of the salsas has a secret ingredient. Then confess.'},
+ {id:'m52',p:3,k:'dare',w:1,t:'Get someone to do their best runway walk in their brown and pearls.'},
+ {id:'m53',loud:1,p:3,k:'dare',w:1,t:'Give a dramatic food critic review of something on the table.'},
+ {id:'m54',p:3,k:'sneaky',w:1,t:'Get someone to bow to you.'},
+ {id:'h21',loud:1,p:5,k:'dare',w:1,t:'Play "Dancing Queen" out loud and get one person dancing with you.'},
+ {id:'h22',loud:1,p:5,k:'dare',w:2,t:'Pitch this villa like a real estate agent for 30 seconds to two people.'},
+ {id:'h23',p:5,k:'dare',fx:'Meha',t:'Get Meha to sing happy birthday to you.'},
+ {id:'h24',loud:1,p:5,k:'dare',w:3,t:'Start a slow clap and get three people to join.'},
+ {id:'h25',p:5,k:'dare',w:2,t:'Get two people to make a toast in a fake accent.'},
 ];
 const MBY = Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
 
@@ -302,12 +318,14 @@ function pickMission(){
   const held=new Set(Object.entries(S.players).filter(([n,p])=>n!==me&&p.current).map(([,p])=>p.current.id));
   const uses={}; S.events.forEach(e=>{if(e.type==='done'&&!e.void)uses[e.mid]=(uses[e.mid]||0)+1});
   const full=m=>m.fx&&(uses[m.id]||0)>=(GENTLE.includes(m.fx)?2:3);
-  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!(m.loud&&GENTLE.includes(me))&&!full(m);
+  const late=m=>m.until&&!TEST&&Date.now()>m.until;
+  const ok=m=>!late(m)&&!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!(m.loud&&GENTLE.includes(me))&&!full(m);
   let pool=MISSIONS.filter(m=>ok(m)&&!skipped.has(m.id)&&!held.has(m.id));
   if(!done.size&&!skipped.size){const easy=pool.filter(m=>m.p===1);if(easy.length)pool=easy}
   if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&!held.has(m.id));
   if(!pool.length) pool=MISSIONS.filter(ok);
   if(!pool.length) return null;
+  const pri=pool.filter(m=>m.early&&!uses[m.id]&&!held.has(m.id)); if(pri.length&&done.size>=1) return pri[0];
   const min=Math.min(...pool.map(m=>uses[m.id]||0)); pool=pool.filter(m=>(uses[m.id]||0)===min);
   return pool[Math.floor(Math.random()*pool.length)];
 }
