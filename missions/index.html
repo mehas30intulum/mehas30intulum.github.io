@@ -152,7 +152,7 @@ const MISSIONS = [
  {id:'e48',p:1,k:'know',n:1,t:"Find out {1}'s favorite cuisine and their go-to order."},
  {id:'e49',p:1,k:'dare',n:1,t:'Wearing pearls? Clutch them and gasp at something {1} says. No pearls, skip this one.'},
  {id:'m1',p:3,k:'sneaky',n:1,t:'Get {1} to say "espresso martini" without saying it yourself.'},
- {id:'m2',p:3,k:'sneaky',n:3,t:'Get {1}, {2} and {3} to clink glasses with you without anyone saying "cheers".'},
+ {id:'m2',p:3,k:'sneaky',n:1,t:'Get {1} and two other people to clink glasses with you without anyone saying "cheers".'},
  {id:'m3',p:3,k:'dare',n:1,t:'Get {1} to play you at pool. First to sink two balls wins.'},
  {id:'m4',p:3,k:'photo',ph:1,n:1,t:'Take a photo in the conversation pit with {1}, both striking the same pose.'},
  {id:'m5',p:3,k:'photo',ph:1,t:'Take a photo with exactly 11 balloons in it.'},
@@ -211,27 +211,26 @@ const MISSIONS = [
  {id:'h1',p:5,k:'dare',fx:'Max',t:"Get Max to solve the Rubik's cube in front of you."},
  {id:'h2',p:5,k:'photo',ph:1,t:"Get five people into one photo without telling them it's for a mission."},
  {id:'h3',loud:1,p:5,k:'dare',n:2,t:'Play a song out loud and get {1} and {2} singing along.'},
- {id:'h4',p:5,k:'sneaky',n:3,t:'Get {1}, {2} and {3} to copy your dance move without telling them to.'},
+ {id:'h4',p:5,k:'sneaky',n:1,t:'Get {1} and two other people to copy your dance move without telling them to.'},
  {id:'h5',p:5,k:'know',n:3,t:"Find one thing you, {1}, {2} and {3} all have in common. Meha doesn't count."},
  {id:'h6',p:5,k:'photo',ph:1,n:1,t:"Recreate {1}'s crew photo from the trip site, with them in it."},
  {id:'h8',loud:1,p:5,k:'dare',t:'Get six people to do a wave around the conversation pit.'},
- {id:'h10',p:5,k:'sneaky',n:3,t:'Get {1}, {2} and {3} to each compliment your outfit without fishing for it.'},
+ {id:'h10',p:5,k:'sneaky',n:1,t:'Get {1} and two other people to compliment your outfit without fishing for it.'},
  {id:'h11',p:5,k:'photo',ph:1,t:'Take a photo with exactly seven people in it, all doing the same pose.'},
  {id:'h12',p:5,k:'dare',n:2,t:'Get {1} and {2} to play each other at pool. First to sink two balls wins.'},
  {id:'h13',p:5,k:'photo',ph:1,n:1,t:'Swap an accessory with {1} and take a photo together wearing them.'},
  {id:'h14',loud:1,p:5,k:'dare',t:'Give a ten second toast to the chef and get the table to cheer.'},
- {id:'h16',p:5,k:'sneaky',n:3,t:'Get {1}, {2} and {3} to each say "cheers" to you without you saying it first.'},
+ {id:'h16',p:5,k:'sneaky',n:1,t:'Get {1} and two other people to say "cheers" to you without you saying it first.'},
  {id:'h18',p:5,k:'sneaky',n:1,t:'Get {1} to tell you what their secret mission is.'},
  {id:'h20',p:5,k:'know',n:3,t:'Collect one fact about Tulum each from {1}, {2} and {3}. No repeats.'},
  {id:'h21',loud:1,p:5,k:'dare',n:1,t:'Play "Dancing Queen" out loud and get {1} dancing with you.'},
  {id:'h22',perf:1,p:5,k:'dare',n:1,t:'Get {1} to pitch this villa like a real estate agent for 30 seconds.'},
  {id:'h23',p:5,k:'dare',fx:'Meha',t:'Get Meha to sing happy birthday to you.'},
- {id:'h24',loud:1,p:5,k:'dare',n:3,t:'Start a slow clap and get {1}, {2} and {3} to join.'},
+ {id:'h24',loud:1,p:5,k:'dare',n:1,t:'Start a slow clap and get {1} and two other people to join.'},
  {id:'h25',perf:1,p:5,k:'dare',n:2,t:'Get {1} and {2} to make a toast in a fake accent.'},
  {id:'h26',perf:1,p:5,k:'dare',n:1,t:'Get {1} to give a 30 second infomercial for the conversation pit.'},
- {id:'h27',perf:1,p:5,k:'dare',n:2,t:'Get {1} and {2} to slow dance for ten seconds.'},
- {id:'h28',loud:1,perf:1,p:5,k:'dare',n:3,t:'Start a conga line with {1}, {2} and {3}.'},
- {id:'h29',perf:1,p:5,k:'dare',n:2,t:'Get {1} to serenade {2} with one line of any song.'},
+ {id:'h28',loud:1,perf:1,p:5,k:'dare',n:1,t:'Start a conga line with {1} and at least two other people.'},
+ {id:'h29',perf:1,p:5,k:'dare',n:1,t:'Get {1} to sing one line of any song, as dramatically as possible.'},
  {id:'h30',perf:1,p:5,k:'dare',n:1,t:'Get {1} to talk in an accent for a full minute.'},
  {id:'h31',perf:1,p:5,k:'dare',n:1,t:'Get {1} to propose a toast to the guacamole.'},
  {id:'h32',loud:1,p:5,k:'dare',n:1,t:"Get {1} to count down from ten with you like it's midnight."},
@@ -333,11 +332,12 @@ function pickMission(){
   const done=new Set(mine.filter(e=>e.type==='done').map(e=>e.mid)), skipped=new Set(mine.filter(e=>e.type==='skip').map(e=>e.mid));
   const held=new Set(Object.entries(S.players).filter(([n,p])=>n!==me&&p.current).map(([,p])=>p.current.id));
   const uses={}; S.events.forEach(e=>{if(e.type==='done'&&!e.void)uses[e.mid]=(uses[e.mid]||0)+1});
-  const full=m=>m.fx&&(uses[m.id]||0)>=(GENTLE.includes(m.fx)?2:3);
-  const shy=GENTLE.includes(me)&&(done.size+skipped.size)%3!==2; // shy players get a loud one only now and then
-  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!(m.loud&&shy)&&!full(m);
+  const full=m=>m.fx&&(uses[m.id]||0)>=3;
+  const acts=mine.filter(e=>e.type==='done'||e.type==='skip').sort((a,b)=>a.ts-b.ts);
+  const streak=acts.length>=2&&acts.slice(-2).every(e=>e.type==='skip'); // two skips in a row: next one is an easy one
+  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!full(m);
   let pool=MISSIONS.filter(m=>ok(m)&&!skipped.has(m.id)&&!held.has(m.id));
-  if(!done.size&&!skipped.size){const easy=pool.filter(m=>m.p===1);if(easy.length)pool=easy}
+  if((!done.size&&!skipped.size)||streak){const easy=pool.filter(m=>m.p===1&&!m.loud);if(easy.length)pool=easy}
   if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&!held.has(m.id));
   if(!pool.length) pool=MISSIONS.filter(ok);
   if(!pool.length) return null;
@@ -350,9 +350,9 @@ function pickTargets(m){
   const load={}; PEOPLE.forEach(x=>load[x]=0);
   S.events.forEach(e=>{if(e.type==='done'&&!e.void)(e.with||[]).forEach(x=>load[x]++)});
   Object.entries(S.players).forEach(([k,p])=>{if(k!==me&&p.current)(p.current.t||[]).forEach(x=>load[x]++)});
-  // fewest-picked first; shy people and your own group count as a bit busier; never ask shy people to perform
-  return PEOPLE.filter(x=>x!==me&&!(m.nt||[]).includes(x)&&!(m.perf&&GENTLE.includes(x)))
-    .map(x=>[x,load[x]+(GENTLE.includes(x)?1.5:0)+(GROUP[x]===GROUP[me]?2:0)+Math.random()*1.5])
+  // fewest-picked first, with enough randomness that friends and new people both come up
+  return PEOPLE.filter(x=>x!==me&&!(m.nt||[]).includes(x))
+    .map(x=>[x,load[x]+Math.random()*2.5])
     .sort((a,b)=>a[1]-b[1]).slice(0,m.n).map(a=>a[0]);
 }
 function tick(){
