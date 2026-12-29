@@ -697,4 +697,13 @@ table.costs td:last-child small,.bdays details.more.costs li b small{color:#5c46
 })();
 </script>
 <script>document.querySelectorAll('.ride').forEach(function(r){var c=r.querySelector('.ct b');if(!c)return;var n=c.textContent;r.querySelector('.ct').remove();r.querySelectorAll('li>b').forEach(function(b){b.innerHTML=b.innerHTML.replace(new RegExp('\\b'+n+'\\b'),n+'<span class="ast">*</span>');});});</script>
+<script>
+/* NYE Missions button: hidden until 6:30 PM on Dec 31 (Tulum time), gone after Jan 1 */
+(function(){var open=Date.UTC(2026,11,31,23,30),close=Date.UTC(2027,0,1,18,0);
+function go(){var n=Date.now();if(n<open||n>close||document.getElementById('nye-missions'))return;
+var w=document.querySelector('.wrap');if(!w)return;
+var a=document.createElement('a');a.id='nye-missions';a.href='missions/';a.className='spot';a.style.alignSelf='center';
+a.innerHTML='<span>\uD83E\uDD42 NYE Missions<small>Tap to play tonight</small></span>';w.insertBefore(a,w.firstChild);}
+go();setInterval(go,30000);})();
+</script>
 </body></html>
