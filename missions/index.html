@@ -97,9 +97,10 @@ const PEOPLE = ['Meha','Sneha','Kajal','Shivani','Theresa','Elliot','Victoria','
 const JUDGES = ['Meha','Sneha','Victoria','Theresa'];
 const pic = n => `https://mehas30intulum.github.io/p-${n==='Clif'?'cliff':n.toLowerCase()}.jpg`;
 const KIND = {know:'Get to know',dare:'Silly dare',sneaky:'Sneaky',photo:'Photo'};
+const KINDF = {know:'get to know',dare:'silly dare',sneaky:'sneaky',photo:'photo'};
 const LEVEL = {1:'Easy',3:'Medium',5:'Hard'};
 // these players are never dealt the loud, perform-for-the-room missions
-const GENTLE = ['Shivani','Kajal','Laura','Jay','Sneha'];
+const GENTLE = ['Shivani','Kajal','Jay','Sneha'];
 // p = points, k = kind, w = how many people to name, fx = a fixed person, ph = needs a photo, not = never deal to
 const MISSIONS = [
  {id:'e1',p:1,k:'know',w:1,t:'Find out what one person is leaving behind in 2026.'},
@@ -132,6 +133,84 @@ const MISSIONS = [
  {id:'h4',loud:1,p:5,k:'sneaky',w:3,t:'Get three people to copy your dance move without telling them to.'},
  {id:'h5',p:5,k:'know',w:3,t:"Find one thing you have in common with three people from three different friend groups. Meha doesn't count."},
  {id:'h6',p:5,k:'photo',ph:1,w:1,t:"Recreate someone's crew photo from the trip site, with them in it."},
+ {id:'e13',p:1,k:'know',fx:'Shivani',t:'Get an anime or coffee shop recommendation from Shivani.'},
+ {id:'e14',p:1,k:'know',fx:'Kajal',t:'Find out the best thing Kajal has eaten in Tulum so far.'},
+ {id:'e15',p:1,k:'know',fx:'Nikki',t:'Get a Stephen King recommendation from Nikki.'},
+ {id:'e16',p:1,k:'know',fx:'Sneha',t:'Find out what game Sneha is playing right now.'},
+ {id:'e17',p:1,k:'know',fx:'Jay',t:"Find out Jay's top three fruits, ranked."},
+ {id:'e18',p:1,k:'know',fx:'Laura',t:'Find out the best thing Laura cooks.'},
+ {id:'e19',p:1,k:'know',fx:'Theresa',t:'Get one gym tip from Theresa.'},
+ {id:'e20',p:1,k:'know',fx:'Victoria',t:'Get Victoria to tell you about her cats.'},
+ {id:'e21',p:1,k:'know',fx:'Clif',t:"Find out Clif's boldest prediction for 2027."},
+ {id:'e22',p:1,k:'know',fx:'Max',t:"Get Max's prediction for the Eagles this season."},
+ {id:'e23',p:1,k:'know',fx:'Meha',t:"Find out Meha's favorite moment of 2026."},
+ {id:'e24',p:1,k:'know',w:1,t:"Find out which starter is someone's favorite on the table."},
+ {id:'e25',p:1,k:'know',w:1,t:'Find out who ordered the cheesy stuffed poblano.'},
+ {id:'e26',p:1,k:'know',w:2,t:'Find two people who ordered the same main.'},
+ {id:'e27',p:1,k:'know',w:1,t:'Find someone who ordered the fish and ask how they had it: garlicky and lemony, or brown butter and sage.'},
+ {id:'e28',p:1,k:'know',w:1,t:'Find someone who has had tres leches before tonight and ask where.'},
+ {id:'e29',p:1,k:'know',w:1,t:'Ask around until someone can tell you which of the three salsas is the spicy one.'},
+ {id:'e30',p:1,k:'photo',ph:1,t:'Take a photo of the tres leches with its candles lit.'},
+ {id:'e31',p:1,k:'photo',ph:1,t:'Take a photo of the prettiest plate on the table.'},
+ {id:'e32',p:1,k:'photo',ph:1,w:1,t:"Take a photo of someone's best brown and pearls pose."},
+ {id:'e33',p:1,k:'photo',ph:1,t:'Take a photo of someone lining up a shot at the pool table.'},
+ {id:'e34',p:1,k:'know',w:1,t:"Find out someone's favorite thing about the trip so far."},
+ {id:'e35',p:1,k:'know',w:1,t:'Find out the last song someone had stuck in their head.'},
+ {id:'e36',p:1,k:'know',w:1,t:"Find out someone's go-to karaoke song."},
+ {id:'e37',p:1,k:'know',w:1,t:'Find out what someone wanted to be when they were ten.'},
+ {id:'e38',p:1,k:'know',w:1,t:'Find out the best trip someone took in 2026.'},
+ {id:'e39',p:1,k:'dare',w:1,t:"Give someone a real compliment that isn't about their outfit."},
+ {id:'e40',p:1,k:'know',w:2,t:'Find two people born in the same month.'},
+ {id:'e41',p:1,k:'know',w:1,t:"Find out someone's hidden talent."},
+ {id:'e42',p:1,k:'dare',w:1,t:'Teach someone a handshake and do it twice.'},
+ {id:'e43',p:1,k:'photo',ph:1,t:'Take a photo of the best pair of shoes at the party.'},
+ {id:'e44',p:1,k:'know',w:1,t:'Find out who traveled the farthest to be here.'},
+ {id:'e45',p:1,k:'know',w:1,t:'Find out what someone is most looking forward to in 2027.'},
+ {id:'e46',p:1,k:'know',w:1,t:"Find out someone's comfort movie."},
+ {id:'m13',p:3,k:'sneaky',w:1,t:'Get someone to say "burrata" without saying it yourself.'},
+ {id:'m14',p:3,k:'sneaky',w:1,t:'Get someone to say "tres leches" without saying it yourself.'},
+ {id:'m15',p:3,k:'know',w:1,t:'Ask the chef what goes into the chimichurri, then tell someone at the table.'},
+ {id:'m16',p:3,k:'sneaky',w:1,t:'Get someone to say "Tulum" three times in one conversation.'},
+ {id:'m17',p:3,k:'sneaky',w:1,t:"Get someone to tell you their New Year's resolution without asking about resolutions."},
+ {id:'m18',loud:1,p:3,k:'dare',w:1,t:'Get four people to rate the guacamole out of ten, out loud.'},
+ {id:'m19',p:3,k:'know',w:3,t:"Find out three people's most played song of 2026."},
+ {id:'m20',p:3,k:'know',w:2,t:'Bring together two people from different friend groups and find one thing they have in common.'},
+ {id:'m21',p:3,k:'photo',ph:1,w:2,t:'Take a photo with one person from each of two different friend groups.'},
+ {id:'m22',p:3,k:'photo',ph:1,t:"Take a photo of four people's hands in a cheers. No faces."},
+ {id:'m23',p:3,k:'photo',ph:1,t:'Take a photo that has the pool, a balloon and a person in it.'},
+ {id:'m24',p:3,k:'photo',ph:1,w:1,t:'Take a photo of someone mid-laugh. A real one.'},
+ {id:'m25',p:3,k:'sneaky',w:1,t:'Get someone to fix your hair, collar or jewelry without asking.'},
+ {id:'m26',p:3,k:'sneaky',w:1,t:'Get someone to guess your middle name. Hints are fine, saying it is not.'},
+ {id:'m27',p:3,k:'dare',w:1,t:'Challenge someone to rock paper scissors, best of three, and win.'},
+ {id:'m28',p:3,k:'dare',w:1,t:'Get someone to teach you a dance move, then do it together.'},
+ {id:'m29',p:3,k:'know',w:1,t:'Find someone who shares a favorite movie, show or book with you.'},
+ {id:'m30',p:3,k:'know',w:3,t:"Find out three people's go-to coffee order."},
+ {id:'m31',p:3,k:'sneaky',w:2,t:'Get two people to high five each other without asking them to.'},
+ {id:'m32',p:3,k:'sneaky',w:1,t:'Get someone to say "happy new year" to you before you say it.'},
+ {id:'m33',loud:1,p:3,k:'dare',w:1,t:"Narrate someone's pool shot like a sports announcer."},
+ {id:'m34',p:3,k:'dare',fx:'Elliot',t:'Start a friendly debate with Elliot: is a hot dog a sandwich?'},
+ {id:'m35',p:3,k:'know',w:1,t:'Find out the story behind a piece of jewelry someone is wearing.'},
+ {id:'m36',p:3,k:'photo',ph:1,w:1,t:'Recreate a famous movie pose with someone and get the photo.'},
+ {id:'m37',p:3,k:'sneaky',w:1,t:'Get someone to offer to take your photo without asking them.'},
+ {id:'m38',p:3,k:'know',w:2,t:'Find two people who can each tell you one thing they learned in 2026.'},
+ {id:'m39',p:3,k:'know',w:1,t:'Get someone from another friend group to tell you their best joke.'},
+ {id:'m40',p:3,k:'know',w:1,t:'Ask the bartender which drink has been the most popular tonight, then tell someone.'},
+ {id:'m41',p:3,k:'photo',ph:1,t:'Take a photo of three people in the conversation pit all pointing at the same thing.'},
+ {id:'m42',p:3,k:'sneaky',w:1,t:'Get someone to say "pearls" without saying it yourself.'},
+ {id:'h7',p:5,k:'photo',ph:1,t:"Take a photo with every person from one friend group that isn't yours."},
+ {id:'h8',loud:1,p:5,k:'dare',w:1,t:'Get six people to do a wave around the conversation pit.'},
+ {id:'h9',p:5,k:'know',w:5,t:'Learn one new thing about five different people.'},
+ {id:'h10',p:5,k:'sneaky',w:3,t:'Get three different people to compliment your outfit without fishing for it.'},
+ {id:'h11',p:5,k:'photo',ph:1,t:'Take a photo with exactly seven people in it, all doing the same pose.'},
+ {id:'h12',p:5,k:'dare',w:2,t:'Get two people from different friend groups to play each other at pool. First to sink two balls wins.'},
+ {id:'h13',p:5,k:'photo',ph:1,w:2,t:'Get two people to swap an accessory, then take their photo.'},
+ {id:'h14',loud:1,p:5,k:'dare',w:1,t:'Give a ten second toast to the chef and get the table to cheer.'},
+ {id:'h15',p:5,k:'know',w:1,not:['Meha'],t:"Get someone to tell you a sweet story about Meha that you've never heard."},
+ {id:'h16',p:5,k:'sneaky',w:3,t:'Get three people to say "cheers" to you without you saying it first.'},
+ {id:'h17',p:5,k:'photo',ph:1,t:'Take a photo with the chef, the bartender and at least two guests in it. Ask nicely first.'},
+ {id:'h18',p:5,k:'sneaky',w:1,t:'Get someone to tell you what their secret mission is.'},
+ {id:'h19',loud:1,p:5,k:'dare',w:1,not:['Meha'],t:'Get one other person to sing happy birthday to Meha with you, just the two of you.'},
+ {id:'h20',p:5,k:'know',w:3,t:'Collect three different facts about Tulum from three different people.'},
 ];
 const MBY = Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
 
@@ -185,7 +264,7 @@ let S={events:[],players:{},config:{}}, store, last='';
 let DEV=localStorage.getItem('nye_device'); if(!DEV){DEV=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('nye_device',DEV)}
 let me=localStorage.getItem(NS+'me');
 const ui={tab:'mission',sheet:null,pick:[],photo:null,thumb:null,busy:false,toast:null};
-const photoCache={};
+const photoCache={}; let dealGuard=0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clock=ts=>new Date(ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
@@ -205,13 +284,14 @@ function derive(){
   const coBy={}; callouts.forEach(c=>coBy[c.target]=c);
   const score={},count={},lastTs={}; PEOPLE.forEach(p=>{score[p]=0;count[p]=0;lastTs[p]=0});
   dones.forEach(d=>{const c=coBy[d.id];
-    if(c&&c.verdict==='no') score[d.player]-=1;
+    if(c&&c.verdict==='no'){score[d.player]-=1;score[c.caller]+=1}
     else{score[d.player]+=d.pts;count[d.player]++;lastTs[d.player]=Math.max(lastTs[d.player],d.ts)}
     if(c&&c.verdict==='yes') score[c.caller]-=1;
   });
+  const bonus=ev.filter(e=>e.type==='bonus'); bonus.forEach(b=>{score[b.player]+=b.pts});
   const joined=PEOPLE.filter(p=>S.players[p]&&S.players[p].device);
   const rank=joined.slice().sort((a,b)=>score[b]-score[a]||lastTs[a]-lastTs[b]);
-  return {dones,callouts,coBy,score,count,rank};
+  return {dones,callouts,coBy,score,count,rank,bonus};
 }
 const mineOk=()=>me&&S.players[me]&&S.players[me].device===DEV;
 
@@ -236,7 +316,9 @@ function tick(){
   if(!mineOk()||phase()!=='live') return;
   const p=S.players[me];
   if(p.current||(p.nextAt||0)>Date.now()) return;
+  if(Date.now()<dealGuard) return;
   const m=pickMission(); if(!m) return;
+  dealGuard=Date.now()+3000;
   store.setPlayer(me,{current:{id:m.id,since:Date.now()}});
 }
 
@@ -247,7 +329,7 @@ function header(){
     (store.kind==='local'?`<div class="testbar">Not connected yet: this copy only works on this one device.</div>`:'');
 }
 function closedView(){
-  return `<div class="top"><h1>NYE Missions</h1></div><div class="card" style="text-align:center"><div class="eyebrow">Not yet</div><h2>Come back on New Year's Eve</h2><p>This opens at 6:30 PM on December 31.</p></div>`;
+  return '';
 }
 function pickView(){
   return `<div class="card"><div class="eyebrow">Step one</div><h2>Who are you?</h2><div class="names">${PEOPLE.map(n=>{
@@ -269,19 +351,20 @@ function missionView(ph,D){
   if(!pickMission()) return `<div class="card mission"><h2>You finished every mission</h2><p>Nothing left to deal. Legend.</p>${mine}</div>`;
   return `<div class="card mission"><p>Dealing your mission…</p></div>`;
 }
-function coBox(d,c,D){
+function coBox(d,c,D,reveal){
   const m=MBY[d.mid];
-  if(!c.verdict) return `<div class="co">Called out by <b>${c.caller}</b>. The mission was:<q>${esc(m.t)}</q>Waiting on ${list(c.judges)} to say if it happened.</div>`;
-  if(c.verdict==='yes') return `<div class="co yes">Called out by <b>${c.caller}</b>:<q>${esc(m.t)}</q><b>${c.by}</b> says it happened. ${d.player} keeps the points and ${c.caller} loses 1.</div>`;
-  return `<div class="co no">Called out by <b>${c.caller}</b>:<q>${esc(m.t)}</q><b>${c.by}</b> says it didn't happen. ${d.player} loses the points and 1 more.</div>`;
+  const q=reveal?`<q>${esc(m.t)}</q>`:' ';
+  if(!c.verdict) return `<div class="co">Called out by <b>${c.caller}</b>.${q}Waiting on ${list(c.judges)} to say if it happened.</div>`;
+  if(c.verdict==='yes') return `<div class="co yes">Called out by <b>${c.caller}</b>.${q}<b>${c.by}</b> says it happened. ${d.player} keeps the points and ${c.caller} loses 1.</div>`;
+  return `<div class="co no">Called out by <b>${c.caller}</b>.${q}<b>${c.by}</b> says it didn't happen. ${d.player} gets nothing for it and loses 1. ${c.caller} gets +1.</div>`;
 }
 function feedItem(d,D,opts={}){
   const c=D.coBy[d.id], m=MBY[d.mid];
   const myCalls=D.callouts.filter(x=>x.caller===me).length;
-  let h=`<div class="item"><div class="l"><img class="av" src="${pic(d.player)}" alt=""><span><b>${d.player}</b> finished a mission</span><span class="pts">+${d.pts}</span><span class="t">${clock(d.ts)}</span></div>`;
+  let h=`<div class="item"><div class="l"><img class="av" src="${pic(d.player)}" alt=""><span><b>${d.player}</b> finished a ${KINDF[m.k]} mission</span><span class="pts">+${d.pts}</span><span class="t">${clock(d.ts)}</span></div>`;
   if(opts.reveal&&!c) h+=`<div class="muted">${esc(m.t)}${d.with&&d.with.length?` With ${list(d.with)}.`:''}</div>`;
   if(d.thumb) h+=`<img class="th" src="${d.thumb}" alt="Photo from ${d.player}" data-a="photo" data-id="${d.id}">`;
-  if(c) h+=coBox(d,c,D);
+  if(c) h+=coBox(d,c,D,opts.reveal);
   const acts=[];
   if(!opts.reveal&&!c&&!m.ph&&me&&d.player!==me&&phase()==='live'&&myCalls<MAX_CALLOUTS) acts.push(`<button class="btn ghost sm" data-a="open-callout" data-id="${d.id}">Call out</button>`);
   if(!opts.reveal&&d.thumb&&d.player===me) acts.push(`<button class="btn ghost sm" data-a="del-photo" data-id="${d.id}">Remove my photo</button>`);
@@ -289,12 +372,13 @@ function feedItem(d,D,opts={}){
   return h+`</div>`;
 }
 function feedView(D){
-  const items=D.dones.slice().reverse();
-  return `<div class="card"><h2>Feed</h2>${items.length?`<div class="feed">${items.map(d=>feedItem(d,D)).join('')}</div>`:`<p class="muted">Nobody has finished a mission yet. Be the first.</p>`}</div>`;
+  const items=D.dones.concat(D.bonus).sort((a,b)=>b.ts-a.ts);
+  const bon=b=>`<div class="item"><div class="l"><img class="av" src="${pic(b.player)}" alt=""><span><b>${b.player}</b> ${b.pts>0?'got points from':'lost a point to'} the host</span><span class="pts">${b.pts>0?'+':''}${b.pts}</span><span class="t">${clock(b.ts)}</span></div></div>`;
+  return `<div class="card"><h2>Feed</h2>${items.length?`<div class="feed">${items.map(d=>d.type==='bonus'?bon(d):feedItem(d,D)).join('')}</div>`:`<p class="muted">Nobody has finished a mission yet. Be the first.</p>`}</div>`;
 }
 function rankRows(D,final){
   if(!D.rank.length) return `<p class="muted">Nobody has joined yet.</p>`;
-  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · leads the midnight countdown':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
+  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · gives the midnight toast':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
 }
 function scoresView(D){return `<div class="card"><h2>Scores</h2>${rankRows(D)}</div>`}
 function rulesView(){
@@ -305,10 +389,11 @@ function rulesView(){
   <li>Skip anything you don't want to do. Skipping costs nothing.</li>
   <li>Keep your mission secret. The feed shows that you scored, not what the mission was.</li>
   <li>Photo missions need a photo. Everyone sees it in the feed. The photo is the proof, so photo missions can't be called out.</li>
-  <li>Think someone tapped done without doing it? Call them out in the feed. Everyone then sees what their mission was, and the people it involved say yes or no.</li>
-  <li>If they say no: the person who claimed it gets nothing for that mission and loses 1 extra point. If they say yes: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
+  <li>On any other mission you can add a photo for 1 bonus point.</li>
+  <li>Think someone tapped done without doing it? Call them out in the feed. Only the people that mission involved see what it was, and they say yes or no.</li>
+  <li>If they say no: the person who claimed it gets nothing for that mission and loses 1, and you get 1. If they say yes: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
   <li>No mission needs you to eat, drink or leave the villa.</li>
-  <li>At 10:15 everything locks and we reveal who had which mission. Last place leads the midnight countdown.</li>
+  <li>At 10:15 everything locks and we reveal who had which mission. Last place gives the midnight toast.</li>
   </ul></div>`;
 }
 function verdictBanners(D){
@@ -332,8 +417,10 @@ function hostView(D){
    <div class="row2"><button class="btn ghost" data-a="h-pause">${c.paused?'Resume game':'Pause game'}</button><button class="btn ghost" data-a="h-lock">${phase()==='locked'?'Reopen game':'Lock and reveal now'}</button></div>
    ${TEST?`<button class="btn bad" data-a="h-wipe">Wipe the test game</button>`:''}
    <div class="eyebrow" style="margin-top:8px">Free up a name</div><div class="chips">${PEOPLE.filter(n=>S.players[n]&&S.players[n].device).map(n=>`<button data-a="h-reset" data-n="${n}">${n}</button>`).join('')||'<span class="muted">Nobody has joined.</span>'}</div>
-   <div class="eyebrow" style="margin-top:8px">Undo a point</div>
-   ${D.dones.slice().reverse().map(d=>`<div class="item"><div class="l"><span><b>${d.player}</b> +${d.pts}</span><span class="t">${clock(d.ts)}</span></div><div><button class="btn ghost sm" data-a="h-void" data-id="${d.id}">Undo</button> ${d.thumb?`<button class="btn ghost sm" data-a="del-photo" data-id="${d.id}">Delete photo</button>`:''}</div></div>`).join('')||'<span class="muted">Nothing to undo.</span>'}
+   <div class="eyebrow" style="margin-top:8px">Give or take points</div><div class="chips">${D.rank.map(n=>`<button data-a="h-who" data-n="${n}" class="${ui.hp===n?'on':''}">${n}</button>`).join('')||'<span class="muted">Nobody has joined.</span>'}</div>
+   ${ui.hp?`<div class="chips">${[1,3,5,-1].map(v=>`<button data-a="h-give" data-v="${v}">${v>0?'+':''}${v} to ${ui.hp}</button>`).join('')}</div>`:''}
+   <div class="eyebrow" style="margin-top:8px">Undo anything</div>
+   ${D.dones.concat(D.bonus).sort((a,b)=>b.ts-a.ts).map(d=>`<div class="item"><div class="l"><span><b>${d.player}</b> ${d.pts>0?'+':''}${d.pts}${d.type==='bonus'?' from host':''}</span><span class="t">${clock(d.ts)}</span></div><div><button class="btn ghost sm" data-a="h-void" data-id="${d.id}">Undo</button> ${d.thumb?`<button class="btn ghost sm" data-a="del-photo" data-id="${d.id}">Delete photo</button>`:''}</div></div>`).join('')||'<span class="muted">Nothing to undo.</span>'}
   </div></div>`;
 }
 function sheetView(D){
@@ -341,17 +428,18 @@ function sheetView(D){
   let h='';
   if(s==='done'){
     const p=S.players[me]||{}, m=p.current&&MBY[p.current.id]; if(!m){ui.sheet=null;return ''}
-    const need=m.fx?0:(m.w||0), ok=(!m.ph||ui.photo)&&ui.pick.length>=need&&!ui.busy;
+    const need=needOf(m), ok=(!m.ph||ui.photo)&&ui.pick.length>=need&&!ui.busy;
     h=`<h2>Nice. Score it?</h2><p style="margin:0">${esc(m.t)}</p>`;
+    if(!m.ph) h+=(ui.photo?`<img class="prev" src="${ui.photo}" alt="Your photo"><button class="btn ghost" data-a="drop-photo">Remove the photo</button>`:`<button class="btn ghost" data-a="add-photo">${ui.busy?'Loading photo…':'Add a photo for +1 bonus (optional)'}</button>`);
     if(m.ph) h+=(ui.photo?`<img class="prev" src="${ui.photo}" alt="Your photo"><button class="btn ghost" data-a="add-photo">Pick a different photo</button>`:`<button class="btn ghost" data-a="add-photo">${ui.busy?'Loading photo…':'Add the photo'}</button>`)+`<p class="muted" style="margin:0">Everyone will see this photo in the feed.</p>`;
-    if(need) h+=`<div><div class="eyebrow" style="margin-bottom:8px">Who was it with? Pick ${need}</div><div class="chips">${PEOPLE.filter(n=>n!==me).map(n=>`<button data-a="pick" data-n="${n}" class="${ui.pick.includes(n)?'on':''}">${n}</button>`).join('')}</div></div>`;
-    h+=`<button class="btn" data-a="done" ${ok?'':'disabled'}>Yes, I did it. +${m.p}</button><button class="btn ghost" data-a="close">Not yet</button>`;
+    if(need) h+=`<div><div class="eyebrow" style="margin-bottom:8px">Who was involved or saw it? Pick ${need}</div><div class="chips">${PEOPLE.filter(n=>n!==me).map(n=>`<button data-a="pick" data-n="${n}" class="${ui.pick.includes(n)?'on':''}">${n}</button>`).join('')}</div></div>`;
+    h+=`<button class="btn" data-a="done" ${ok?'':'disabled'}>Yes, I did it. +${m.p+(!m.ph&&ui.photo?1:0)}</button><button class="btn ghost" data-a="close">Not yet</button>`;
   }else if(s==='skip'){
     h=`<h2>Skip this mission?</h2><p style="margin:0">No penalty. Your next one unlocks after the wait.</p><button class="btn" data-a="skip">Skip it</button><button class="btn ghost" data-a="close">Keep it</button>`;
   }else if(s.startsWith('callout:')){
     const d=D.dones.find(x=>x.id===s.slice(8)); if(!d){ui.sheet=null;return ''}
     const j=judgesFor(d,me);
-    h=`<h2>Call out ${d.player}?</h2><p style="margin:0">Everyone will see what the mission was. ${list(j)} will say if it really happened.</p><p style="margin:0">If they say no, ${d.player} gets nothing for it and loses 1 more. If they say yes, you lose 1.</p><button class="btn bad" data-a="callout" data-id="${d.id}">Call it out</button><button class="btn ghost" data-a="close">Never mind</button>`;
+    h=`<h2>Call out ${d.player}?</h2><p style="margin:0">You're saying ${d.player} tapped done without really doing it. Only ${list(j)} will see the mission, and will say if it happened.</p><p style="margin:0">If they say no, ${d.player} gets nothing for it and loses 1, and you get +1. If they say yes, you lose 1.</p><button class="btn bad" data-a="callout" data-id="${d.id}">Call it out</button><button class="btn ghost" data-a="close">Never mind</button>`;
   }else if(s.startsWith('switch:')){
     const n=s.slice(7);
     h=`<h2>${n} is already playing</h2><p style="margin:0">Someone picked ${n} on another phone or browser. If that was you, move your game here. Your points come with you.</p><button class="btn" data-a="claim-force" data-n="${n}">I'm ${n}. Move me here</button><button class="btn ghost" data-a="close">Go back</button>`;
@@ -388,6 +476,7 @@ function paintClocks(){
 function toast(t){ui.toast=t;render();setTimeout(()=>{ui.toast=null;render()},2200)}
 
 /* ---------- actions ---------- */
+const needOf=m=>m.fx?0:(m.w??(m.ph?0:1));
 function judgesFor(d,caller){
   const j=(d.with||[]).filter(n=>n!==caller&&n!==d.player);
   return j.length?j:[JUDGES.find(n=>n!==caller&&n!==d.player)];
@@ -411,15 +500,16 @@ const A={
   'open-done':()=>{ui.sheet='done';ui.pick=[];ui.photo=ui.thumb=null},
   'open-skip':()=>{ui.sheet='skip'},
   'add-photo':()=>fileEl.click(),
+  'drop-photo':()=>{ui.photo=ui.thumb=null},
   pick:e=>{const n=e.dataset.n,i=ui.pick.indexOf(n);i>=0?ui.pick.splice(i,1):ui.pick.push(n)},
   done:async()=>{
     const p=S.players[me],m=p&&p.current&&MBY[p.current.id]; if(!m||phase()!=='live') return;
-    const ev={type:'done',player:me,mid:m.id,pts:m.p,with:m.fx?[m.fx]:ui.pick.slice(),ts:Date.now()};
-    if(m.ph) ev.thumb=ui.thumb;
+    const ev={type:'done',player:me,mid:m.id,pts:m.p+(!m.ph&&ui.photo?1:0),with:m.fx?[m.fx]:ui.pick.slice(),ts:Date.now()};
+    if(ui.photo) ev.thumb=ui.thumb;
     const photo=ui.photo; ui.sheet=null;ui.pick=[];ui.photo=ui.thumb=null;
     const id=await store.addEvent(ev); if(photo){photoCache[id]=photo;store.putPhoto(id,photo)}
     store.setPlayer(me,{current:null,nextAt:Date.now()+COOLDOWN});
-    toast(`+${m.p} for ${me}`);
+    toast(`+${ev.pts} for ${me}`);
   },
   skip:async()=>{
     const p=S.players[me]; if(!p||!p.current) return;
@@ -436,6 +526,8 @@ const A={
   'del-photo':e=>{const id=e.dataset.id;delete photoCache[id];store.updateEvent(id,{thumb:null});store.putPhoto(id,'')},
   'h-pause':()=>store.setConfig({paused:!S.config.paused}),
   'h-lock':()=>phase()==='locked'?store.setConfig({locked:false,extended:true}):store.setConfig({locked:true}),
+  'h-who':e=>{ui.hp=ui.hp===e.dataset.n?null:e.dataset.n},
+  'h-give':async e=>{if(ui.hp)await store.addEvent({type:'bonus',player:ui.hp,pts:+e.dataset.v,ts:Date.now()})},
   'h-void':e=>store.updateEvent(e.dataset.id,{void:true}),
   'h-reset':e=>store.setPlayer(e.dataset.n,{device:''}),
   'h-wipe':async()=>{await store.wipe()},
@@ -449,7 +541,7 @@ document.addEventListener('click',async ev=>{
 /* ---------- go ---------- */
 try{store=FIREBASE_CONFIG?await cloudStore(FIREBASE_CONFIG):localStore()}catch(e){console.warn(e);store=localStore()}
 store.watch(s=>{S=s;render();tick()});
-setInterval(()=>{if(paintClocks()){tick();render()}else if(phase()!==render.ph){render.ph=phase();render();tick()}},1000);
+setInterval(()=>{const hit=paintClocks();tick();if(hit||phase()!==render.ph){render.ph=phase();render()}},1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){render();tick()}});
 </script>
 </body></html>
