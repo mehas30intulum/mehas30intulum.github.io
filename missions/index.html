@@ -242,6 +242,14 @@ const MISSIONS = [
  {id:'e51',p:1,k:'photo',ph:1,n:2,t:'Take a photo of {1} and {2} under the happy birthday banner.'},
  {id:'e52',p:1,k:'photo',ph:1,n:1,t:'Take a photo of {1} posing with the 30th balloons.'},
  {id:'m61',p:3,k:'photo',ph:1,n:1,t:'Take a photo with {1} where you are both wearing NYE headbands.'},
+ {id:'e53',p:1,k:'photo',ph:1,fx:['Clif','Meha'],t:'Take a photo of the two birthday people, Clif and Meha, together.'},
+ {id:'e54',p:1,k:'know',fx:['Max','Victoria'],t:'Get Max and Victoria to tell you the proposal story.'},
+ {id:'e55',p:1,k:'know',fx:['Kajal','Shivani'],t:'Ask the foot doctors, Kajal and Shivani, for their best tip for dancing all night.'},
+ {id:'e56',p:1,k:'know',fx:'Jay',t:'Ask Jay, the future dentist, for his best tip for smiling in photos.'},
+ {id:'e57',p:1,k:'know',fx:'Nikki',t:'Find out if Nikki is Team Edward or Team Jacob.'},
+ {id:'m62',p:3,k:'know',fx:['Sneha','Theresa'],t:'Get Sneha and Theresa to agree on one fantasy novel you should read.'},
+ {id:'m63',p:3,k:'dare',fx:'Jay',t:'Get Jay to make up a beat on the table for you.'},
+ {id:'m64',p:3,k:'know',fx:'Sneha',t:'Get Sneha to explain what she codes in one sentence a five year old would get.'},
 ];
 const MBY = Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
 // friend groups: missions aim you at people outside your own group first
@@ -338,7 +346,7 @@ function pickMission(){
   const full=m=>m.fx&&(uses[m.id]||0)>=3;
   const acts=mine.filter(e=>e.type==='done'||e.type==='skip').sort((a,b)=>a.ts-b.ts);
   const streak=acts.length>=2&&acts.slice(-2).every(e=>e.type==='skip'); // two skips in a row: next one is an easy one
-  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!full(m);
+  const ok=m=>!(m.not||[]).includes(me)&&![].concat(m.fx||[]).includes(me)&&!done.has(m.id)&&!full(m);
   let pool=MISSIONS.filter(m=>ok(m)&&!skipped.has(m.id)&&!held.has(m.id));
   if((!done.size&&!skipped.size)||streak){const easy=pool.filter(m=>m.p===1&&!m.loud);if(easy.length)pool=easy}
   if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&!held.has(m.id));
@@ -348,7 +356,7 @@ function pickMission(){
   return pool[Math.floor(Math.random()*pool.length)];
 }
 function pickTargets(m){
-  if(m.fx) return [m.fx];
+  if(m.fx) return [].concat(m.fx);
   if(!m.n) return [];
   const load={}; PEOPLE.forEach(x=>load[x]=0);
   S.events.forEach(e=>{if(e.type==='done'&&!e.void)(e.with||[]).forEach(x=>load[x]++)});
@@ -433,7 +441,7 @@ function feedView(D){
 }
 function rankRows(D,final){
   if(!D.rank.length) return `<p class="muted">Nobody has joined yet.</p>`;
-  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · last place forfeit':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
+  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · last place punishment':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
 }
 function scoresView(D){return `<div class="card"><h2>Scores</h2>${rankRows(D)}</div>`}
 function rulesView(){
@@ -447,7 +455,7 @@ function rulesView(){
   <li>Think someone tapped done without doing it? Call them out in the feed. Only the people named in that mission see what it was, and they say yes or no.</li>
   <li>If they say no: the person who claimed it gets nothing for that mission and loses 1, and you get 1. If they say yes: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
   <li>No mission needs you to eat, drink or leave the villa.</li>
-  <li>At 10:15 everything locks and we reveal who had which mission. First place wins a prize and last place gets a forfeit. Meha announces both.</li>
+  <li>At 10:15 everything locks and we reveal who had which mission. First place wins a prize and last place gets a punishment. Meha announces both.</li>
   </ul></div>`;
 }
 function verdictBanners(D){
