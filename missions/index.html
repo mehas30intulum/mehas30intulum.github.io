@@ -156,7 +156,7 @@ const MISSIONS = [
  {id:'m4',p:3,k:'photo',ph:1,n:1,t:'Take a photo in the conversation pit with {1}, both striking the same pose.'},
  {id:'m5',p:3,k:'photo',ph:1,t:'Take a photo with exactly 11 balloons in it.'},
  {id:'m6',p:3,k:'know',t:'Find out who ordered the rib eye without looking at the menus.'},
- {id:'m7',p:3,k:'sneaky',n:1,t:'Get {1} to show you a photo of a pet without asking to see one.'},
+ {id:'m7',p:3,k:'sneaky',n:1,only:['Meha','Victoria','Max','Nikki','Clif','Theresa','Elliot'],t:'Get {1} to show you a photo of their pet without asking to see it.'},
  {id:'m8',loud:1,p:3,k:'dare',n:2,t:'Start a toast to something tiny, like the ice or the napkins, and get {1} and {2} to join in.'},
  {id:'m9',p:3,k:'sneaky',n:1,t:'Get {1} to hum or sing a line of a song without asking them to.'},
  {id:'m10',p:3,k:'know',n:3,t:'Find out the first concert {1}, {2} and {3} each went to.'},
@@ -350,7 +350,7 @@ function pickTargets(m){
   S.events.forEach(e=>{if(e.type==='done'&&!e.void)(e.with||[]).forEach(x=>load[x]++)});
   Object.entries(S.players).forEach(([k,p])=>{if(k!==me&&p.current)(p.current.t||[]).forEach(x=>load[x]++)});
   // fewest-picked first, with enough randomness that friends and new people both come up
-  return PEOPLE.filter(x=>x!==me&&!(m.nt||[]).includes(x))
+  return PEOPLE.filter(x=>x!==me&&!(m.nt||[]).includes(x)&&(!m.only||m.only.includes(x)))
     .map(x=>[x,load[x]+Math.random()*2.5])
     .sort((a,b)=>a[1]-b[1]).slice(0,m.n).map(a=>a[0]);
 }
@@ -359,7 +359,14 @@ function tick(){
   if(me&&S.synced&&!S.players[me]) store.setPlayer(me,{device:DEV,joinedAt:Date.now()});
   if(!mineOk()||phase()!=='live') return;
   const p=S.players[me];
-  if(p.current||(p.nextAt||0)>Date.now()) return;
+  if(p.current){
+    // heal a mission left over from an older version: one that no longer exists, or one with no people picked
+    const cm=MBY[p.current.id];
+    if(!cm) store.setPlayer(me,{current:null});
+    else if((cm.n||cm.fx)&&!(p.current.t&&p.current.t.length)&&Date.now()>dealGuard){dealGuard=Date.now()+3000;store.setPlayer(me,{current:{id:cm.id,since:p.current.since||Date.now(),t:pickTargets(cm)}})}
+    return;
+  }
+  if((p.nextAt||0)>Date.now()) return;
   if(Date.now()<dealGuard) return;
   const m=pickMission(); if(!m) return;
   dealGuard=Date.now()+3000;
