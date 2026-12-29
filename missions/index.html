@@ -300,13 +300,14 @@ function pickMission(){
   const mine=S.events.filter(e=>!e.void&&e.player===me);
   const done=new Set(mine.filter(e=>e.type==='done').map(e=>e.mid)), skipped=new Set(mine.filter(e=>e.type==='skip').map(e=>e.mid));
   const held=new Set(Object.entries(S.players).filter(([n,p])=>n!==me&&p.current).map(([,p])=>p.current.id));
-  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!(m.loud&&GENTLE.includes(me));
+  const uses={}; S.events.forEach(e=>{if(e.type==='done'&&!e.void)uses[e.mid]=(uses[e.mid]||0)+1});
+  const full=m=>m.fx&&(uses[m.id]||0)>=(GENTLE.includes(m.fx)?2:3);
+  const ok=m=>!(m.not||[]).includes(me)&&m.fx!==me&&!done.has(m.id)&&!(m.loud&&GENTLE.includes(me))&&!full(m);
   let pool=MISSIONS.filter(m=>ok(m)&&!skipped.has(m.id)&&!held.has(m.id));
   if(!done.size&&!skipped.size){const easy=pool.filter(m=>m.p===1);if(easy.length)pool=easy}
   if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&!held.has(m.id));
   if(!pool.length) pool=MISSIONS.filter(ok);
   if(!pool.length) return null;
-  const uses={}; S.events.forEach(e=>{if(e.type==='done'&&!e.void)uses[e.mid]=(uses[e.mid]||0)+1});
   const min=Math.min(...pool.map(m=>uses[m.id]||0)); pool=pool.filter(m=>(uses[m.id]||0)===min);
   return pool[Math.floor(Math.random()*pool.length)];
 }
