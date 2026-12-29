@@ -429,7 +429,7 @@ function feedView(D){
 }
 function rankRows(D,final){
   if(!D.rank.length) return `<p class="muted">Nobody has joined yet.</p>`;
-  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · gives the midnight toast':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
+  return D.rank.map((n,i)=>`<div class="rank"><span class="n">${i+1}</span><img src="${pic(n)}" alt=""><span><b>${n}</b><small>${D.count[n]} mission${D.count[n]===1?'':'s'}${final&&i===D.rank.length-1&&D.rank.length>1?' · midnight toast + tomorrow\'s burrito order':''}</small></span><span class="s">${D.score[n]}</span></div>`).join('');
 }
 function scoresView(D){return `<div class="card"><h2>Scores</h2>${rankRows(D)}</div>`}
 function rulesView(){
@@ -443,7 +443,7 @@ function rulesView(){
   <li>Think someone tapped done without doing it? Call them out in the feed. Only the people named in that mission see what it was, and they say yes or no.</li>
   <li>If they say no: the person who claimed it gets nothing for that mission and loses 1, and you get 1. If they say yes: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
   <li>No mission needs you to eat, drink or leave the villa.</li>
-  <li>At 10:15 everything locks and we reveal who had which mission. Last place gives the midnight toast.</li>
+  <li>At 10:15 everything locks and we reveal who had which mission. Last place gives the midnight toast and places the Burrito Amor order for everyone tomorrow.</li>
   </ul></div>`;
 }
 function verdictBanners(D){
