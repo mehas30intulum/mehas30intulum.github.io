@@ -89,8 +89,8 @@ const Q = new URLSearchParams(location.search);
 const TEST = Q.has('test');
 const IS_HOST = Q.get('host') === 'pearls27';
 const NS = TEST ? 'test_' : 'nye_';
-// Tulum is UTC-5 all year. Open 6:30 PM, live 7:00 PM, lock 10:15 PM on Dec 31.
-const T_OPEN = Date.UTC(2026,11,31,23,30), T_LIVE = Date.UTC(2027,0,1,0,0), T_LOCK = Date.UTC(2027,0,1,3,15);
+// Tulum is UTC-5 all year. Open 6:30 PM, live 7:15 PM, lock 10:15 PM on Dec 31.
+const T_OPEN = Date.UTC(2026,11,31,23,30), T_LIVE = Date.UTC(2027,0,1,0,15), T_LOCK = Date.UTC(2027,0,1,3,15);
 const COOLDOWN = TEST ? 15e3 : 5*60e3;
 const MAX_CALLOUTS = 3;
 const PEOPLE = ['Meha','Sneha','Kajal','Shivani','Theresa','Elliot','Victoria','Max','Jay','Laura','Clif','Nikki'];
@@ -404,11 +404,21 @@ function tabsView(D){
   const t=[['mission','Mission'],['feed','Feed'],['scores','Scores'],['rules','Rules']]; if(IS_HOST)t.push(['host','Host']);
   return `<div class="tabs">${t.map(([k,l])=>`<button data-a="tab" data-t="${k}" class="${ui.tab===k?'on':''}">${l}${k==='feed'&&pend?`<i>${pend}</i>`:''}</button>`).join('')}</div>`;
 }
+function nudge(D){
+  const L=[], pos=D.rank.indexOf(me), pl=n=>n+' point'+(n===1?'':'s'), ord=['1st','2nd','3rd'];
+  if(pos===0&&D.rank.length>1){const b=D.rank[1],g=D.score[me]-D.score[b];L.push(g>0?`You're in <b>1st</b>. ${b} is ${pl(g)} behind you.`:`You're tied for <b>1st</b> with ${b}. One mission breaks it.`)}
+  else if(pos>0){const a=D.rank[pos-1],g=D.score[a]-D.score[me];L.push(`You're <b>${ord[pos]||(pos+1)+'th'}</b>. ${g>0?`${pl(g)} behind ${a}.`:`Tied with ${a}.`}${pos===D.rank.length-1?' Last place gets the punishment.':''}`)}
+  const last=D.dones.filter(d=>d.player!==me).sort((a,b)=>b.ts-a.ts)[0];
+  if(last) L.push(`Latest: <b>${last.player}</b> ${last.with&&last.with.length?'got '+list(last.with):'finished one'} for +${last.pts}.${last.with&&last.with.length&&!(MBY[last.mid]||{}).ph?' Think it was fake? Call it out in the Feed.':''}`);
+  const left=Math.ceil((T_LOCK-Date.now())/60000);
+  if(!TEST&&left>0&&left<=30) L.push(`<b>${left} minute${left===1?'':'s'} left.</b> A hard one is worth 5.`);
+  return L.map(x=>`<p class="muted" style="margin:8px 0 0">${x}</p>`).join('');
+}
 function missionView(ph,D){
-  if(ph==='lobby') return `<div class="card mission"><div class="eyebrow">You're in, ${me}</div><h2>Missions go live at 7:00</h2><div class="big" data-until="${T_LIVE}"></div><p class="muted" style="margin-top:12px">Keep this page open. Read the rules while you wait.</p></div>`;
+  if(ph==='lobby') return `<div class="card mission"><div class="eyebrow">You're in, ${me}</div><h2>Missions go live at 7:15</h2><div class="big" data-until="${T_LIVE}"></div><p class="muted" style="margin-top:12px">Keep this page open. Read the rules while you wait.</p></div>`;
   if(ph==='paused') return `<div class="card mission"><div class="eyebrow">Paused</div><h2>Hang tight</h2><p>The game is paused for a minute.</p></div>`;
   const p=S.players[me]||{}, m=p.current&&MBY[p.current.id];
-  const mine=`<p class="muted" style="margin:14px 0 0">You have ${D.score[me]} point${D.score[me]===1?'':'s'} from ${D.count[me]} mission${D.count[me]===1?'':'s'}.</p>`;
+  const mine=`<p class="muted" style="margin:14px 0 0">You have ${D.score[me]} point${D.score[me]===1?'':'s'} from ${D.count[me]} mission${D.count[me]===1?'':'s'}.</p>`+nudge(D);
   if(m) return `<div class="card mission"><div class="eyebrow">${KIND[m.k]} · your secret mission</div><div class="txt">${esc(fill(m,p.current.t))}</div><p><span class="pts">${LEVEL[m.p]} · ${m.p} point${m.p>1?'s':''}</span></p><div class="stack" style="margin-top:18px"><button class="btn" data-a="open-done">I did it</button><button class="btn ghost" data-a="open-skip">Skip this one</button></div>${mine}</div>`;
   if((p.nextAt||0)>Date.now()) return `<div class="card mission"><div class="eyebrow">Next mission in</div><div class="big" data-until="${p.nextAt}"></div><p class="muted" style="margin-top:12px">Go enjoy the party. It unlocks by itself.</p>${mine}</div>`;
   if(!pickMission()) return `<div class="card mission"><h2>You finished every mission</h2><p>Nothing left to deal. Legend.</p>${mine}</div>`;
@@ -552,7 +562,7 @@ fileEl.addEventListener('change',async()=>{
   try{ui.photo=await shrink(f,1100,.72);ui.thumb=await shrink(f,240,.6)}catch{toast("That photo didn't load. Try another.")}
   ui.busy=false;render();
 });
-function claim(n){me=n;localStorage.setItem(NS+'me',n);store.setPlayer(n,{device:DEV,joinedAt:Date.now()});ui.sheet=null;ui.tab='mission';render();tick()}
+function claim(n){me=n;localStorage.setItem(NS+'me',n);S.players[n]=Object.assign({},S.players[n],{device:DEV});store.setPlayer(n,{device:DEV,joinedAt:Date.now()});ui.sheet=null;ui.tab='mission';render();tick()}
 const A={
   tab:e=>{ui.tab=e.dataset.t},
   close:()=>{ui.sheet=null},
