@@ -338,7 +338,7 @@ function derive(){
 const mineOk=()=>me&&S.players[me]&&S.players[me].device===DEV;
 
 /* ---------- dealing ---------- */
-function pickMission(){
+function pickMission(level){
   const mine=S.events.filter(e=>!e.void&&e.player===me);
   const done=new Set(mine.filter(e=>e.type==='done').map(e=>e.mid)), skipped=new Set(mine.filter(e=>e.type==='skip').map(e=>e.mid));
   const held=new Set(Object.entries(S.players).filter(([n,p])=>n!==me&&p.current).map(([,p])=>p.current.id));
@@ -348,8 +348,10 @@ function pickMission(){
   const streak=acts.length>=2&&acts.slice(-2).every(e=>e.type==='skip'); // two skips in a row: next one is an easy one
   const ok=m=>!(m.not||[]).includes(me)&&![].concat(m.fx||[]).includes(me)&&!done.has(m.id)&&!full(m);
   let pool=MISSIONS.filter(m=>ok(m)&&!skipped.has(m.id)&&!held.has(m.id));
-  if((!done.size&&!skipped.size)||streak){const easy=pool.filter(m=>m.p===1&&!m.loud);if(easy.length)pool=easy}
-  if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&!held.has(m.id));
+  const lv=m=>!level||m.p===level;
+  pool=pool.filter(lv);
+  if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&lv(m)&&!held.has(m.id));
+  if(!pool.length) pool=MISSIONS.filter(m=>ok(m)&&lv(m));
   if(!pool.length) pool=MISSIONS.filter(ok);
   if(!pool.length) return null;
   const min=Math.min(...pool.map(m=>uses[m.id]||0)); pool=pool.filter(m=>(uses[m.id]||0)===min);
@@ -378,11 +380,7 @@ function tick(){
     else if((cm.n||cm.fx)&&!(p.current.t&&p.current.t.length)&&Date.now()>dealGuard){dealGuard=Date.now()+3000;store.setPlayer(me,{current:{id:cm.id,since:p.current.since||Date.now(),t:pickTargets(cm)}})}
     return;
   }
-  if((p.nextAt||0)>Date.now()) return;
-  if(Date.now()<dealGuard) return;
-  const m=pickMission(); if(!m) return;
-  dealGuard=Date.now()+3000;
-  store.setPlayer(me,{current:{id:m.id,since:Date.now(),t:pickTargets(m)}});
+  // no auto-deal: the player picks easy, medium or hard (see A.choose)
 }
 
 /* ---------- views ---------- */
@@ -422,7 +420,7 @@ function missionView(ph,D){
   if(m) return `<div class="card mission"><div class="eyebrow">${KIND[m.k]} · your secret mission</div><div class="txt">${esc(fill(m,p.current.t))}</div><p><span class="pts">${LEVEL[m.p]} · ${m.p} point${m.p>1?'s':''}</span></p><div class="stack" style="margin-top:18px"><button class="btn" data-a="open-done">I did it</button><button class="btn ghost" data-a="open-skip">Skip this one</button></div>${mine}</div>`;
   if((p.nextAt||0)>Date.now()) return `<div class="card mission"><div class="eyebrow">Next mission in</div><div class="big" data-until="${p.nextAt}"></div><p class="muted" style="margin-top:12px">Go enjoy the party. It unlocks by itself.</p>${mine}</div>`;
   if(!pickMission()) return `<div class="card mission"><h2>You finished every mission</h2><p>Nothing left to deal. Legend.</p>${mine}</div>`;
-  return `<div class="card mission"><p>Dealing your mission…</p></div>`;
+  return `<div class="card mission"><div class="eyebrow">Your next mission</div><h2>Pick how hard</h2><div class="stack" style="margin-top:16px"><button class="btn ghost" data-a="choose" data-v="1">Easy · 1 point</button><button class="btn ghost" data-a="choose" data-v="3">Medium · 3 points</button><button class="btn" data-a="choose" data-v="5">Hard · 5 points</button></div>${mine}</div>`;
 }
 function coBox(d,c,D,reveal){
   const m=MBY[d.mid];
@@ -457,7 +455,7 @@ function scoresView(D){return `<div class="card"><h2>Scores</h2>${rankRows(D)}</
 function rulesView(){
   return `<div class="card"><h2>Rules</h2><ul class="rules">
   <li>You get one secret mission at a time, and it names who it's about. Do it, then tap "I did it". It's the honor system.</li>
-  <li>Easy is 1 point, medium is 3, hard is 5. Most points at 10:15 wins.</li>
+  <li>You pick easy, medium or hard for every mission. Easy is 1 point, medium is 3, hard is 5. Most points at 10:15 wins.</li>
   <li>After every done or skip there's a 5 minute wait before your next mission.</li>
   <li>Skip anything you don't want to do. Skipping costs nothing.</li>
   <li>Keep your mission secret. The feed shows who you got and the points, not what the mission was.</li>
@@ -569,6 +567,7 @@ const A={
   bg:(e,ev)=>{if(ev.target===e)ui.sheet=null},
   claim:e=>{const n=e.dataset.n,p=S.players[n];if(p&&p.device&&p.device!==DEV)ui.sheet='switch:'+n;else claim(n)},
   'claim-force':e=>claim(e.dataset.n),
+  choose:e=>{const p=S.players[me];if(!mineOk()||phase()!=='live'||p.current||(p.nextAt||0)>Date.now()||Date.now()<dealGuard)return;const m=pickMission(+e.dataset.v);if(!m)return;dealGuard=Date.now()+3000;const cur={id:m.id,since:Date.now(),t:pickTargets(m)};S.players[me]=Object.assign({},p,{current:cur});store.setPlayer(me,{current:cur})},
   'open-done':()=>{ui.sheet='done';ui.pick=[];ui.photo=ui.thumb=null},
   'open-skip':()=>{ui.sheet='skip'},
   'open-me':()=>{ui.sheet='me'},
