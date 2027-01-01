@@ -425,9 +425,9 @@ function missionView(ph,D){
 function coBox(d,c,D,reveal){
   const m=MBY[d.mid];
   const q=reveal?`<q>${esc(fill(m,d.with))}</q>`:' ';
-  if(!c.verdict) return `<div class="co">Called out by <b>${c.caller}</b>.${q}Waiting on ${list(c.judges)} to say if it happened.</div>`;
-  if(c.verdict==='yes') return `<div class="co yes">Called out by <b>${c.caller}</b>.${q}<b>${c.by}</b> says it happened. ${d.player} keeps the points and ${c.caller} loses 1.</div>`;
-  return `<div class="co no">Called out by <b>${c.caller}</b>.${q}<b>${c.by}</b> says it didn't happen. ${d.player} gets nothing for it and loses 1. ${c.caller} gets +1.</div>`;
+  if(!c.verdict) return `<div class="co">Called out by <b>${c.caller}</b>.${q}Waiting on ${list(c.judges)} to answer.</div>`;
+  if(c.verdict==='yes') return `<div class="co yes">Called out by <b>${c.caller}</b>.${q}${c.by===d.player?`<b>${c.by}</b> says they really did it.`:`<b>${c.by}</b> says it happened.`} ${d.player} keeps the points and ${c.caller} loses 1.</div>`;
+  return `<div class="co no">Called out by <b>${c.caller}</b>.${q}${c.by===d.player?`<b>${c.by}</b> admits it: caught.`:`<b>${c.by}</b> says it didn't happen.`} ${d.player} gets nothing for it and loses 1. ${c.caller} gets +1.</div>`;
 }
 function feedItem(d,D,opts={}){
   const c=D.coBy[d.id], m=MBY[d.mid];
@@ -460,8 +460,8 @@ function rulesView(){
   <li>Skip anything you don't want to do. Skipping costs nothing.</li>
   <li>Keep your mission secret. The feed shows who you got and the points, not what the mission was.</li>
   <li>Photo missions need a photo. Everyone sees it in the feed. The photo is the proof, so photo missions can't be called out.</li>
-  <li>Think someone tapped done without doing it? Call them out in the feed. Only the people named in that mission see what it was, and they say yes or no.</li>
-  <li>If they say no: the person who claimed it gets nothing for that mission and loses 1, and you get 1. If they say yes: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
+  <li>Think someone tapped done without really doing it, or you caught them at it? Call them out in the feed. They get a pop-up and have to answer honestly: caught or not.</li>
+  <li>If they tap caught: they get nothing for that mission and lose 1, and you get 1. If they say they really did it: the points stay and you lose 1 for the false alarm. You get 3 call-outs.</li>
   <li>No mission needs you to eat, drink or leave the villa.</li>
   <li>At 10:15 everything locks and we reveal who had which mission. First place wins a prize and last place gets a punishment. Meha announces both.</li>
   </ul></div>`;
@@ -469,6 +469,7 @@ function rulesView(){
 function verdictBanners(D){
   return D.callouts.filter(c=>!c.verdict&&c.judges.includes(me)).map(c=>{
     const d=D.dones.find(x=>x.id===c.target); if(!d) return '';
+    if(d.player===me) return `<div class="alert"><div class="eyebrow">You got called out</div><b>${c.caller}</b> called you out on this mission:<q>${esc(fill(MBY[d.mid],d.with))}</q>Be honest. Did you get caught?<div class="row2"><button class="btn bad" data-a="verdict" data-id="${c.id}" data-v="no">Called out. I got caught</button><button class="btn good" data-a="verdict" data-id="${c.id}" data-v="yes">Nope, I did it</button></div></div>`;
     return `<div class="alert"><div class="eyebrow">You're the judge</div><b>${c.caller}</b> called out <b>${d.player}</b>. The mission was:<q>${esc(fill(MBY[d.mid],d.with))}</q><div class="row2"><button class="btn good" data-a="verdict" data-id="${c.id}" data-v="yes">Yes, it happened</button><button class="btn bad" data-a="verdict" data-id="${c.id}" data-v="no">No, it didn't</button></div></div>`}).join('');
 }
 function revealView(D){
@@ -509,7 +510,7 @@ function sheetView(D){
   }else if(s.startsWith('callout:')){
     const d=D.dones.find(x=>x.id===s.slice(8)); if(!d){ui.sheet=null;return ''}
     const j=judgesFor(d,me);
-    h=`<h2>Call out ${d.player}?</h2><p style="margin:0">You're saying ${d.player} tapped done without really doing it. Only ${list(j)} will see the mission, and will say if it happened.</p><p style="margin:0">If they say no, ${d.player} gets nothing for it and loses 1, and you get +1. If they say yes, you lose 1.</p><button class="btn bad" data-a="callout" data-id="${d.id}">Call it out</button><button class="btn ghost" data-a="close">Never mind</button>`;
+    h=`<h2>Call out ${d.player}?</h2><p style="margin:0">${d.player} gets a pop-up and has to tap caught or not.</p><p style="margin:0">If they tap caught, ${d.player} gets nothing for it and loses 1, and you get +1. If they say they really did it, you lose 1.</p><button class="btn bad" data-a="callout" data-id="${d.id}">Call it out</button><button class="btn ghost" data-a="close">Never mind</button>`;
   }else if(s.startsWith('switch:')){
     const n=s.slice(7);
     h=`<h2>${n} is already playing</h2><p style="margin:0">Someone picked ${n} on another phone or browser. If that was you, move your game here. Your points come with you.</p><button class="btn" data-a="claim-force" data-n="${n}">I'm ${n}. Move me here</button><button class="btn ghost" data-a="close">Go back</button>`;
@@ -548,8 +549,7 @@ function toast(t){ui.toast=t;render();setTimeout(()=>{ui.toast=null;render()},22
 /* ---------- actions ---------- */
 const needOf=m=>m.fx?0:(m.w??(m.ph?0:1));
 function judgesFor(d,caller){
-  const j=(d.with||[]).filter(n=>n!==caller&&n!==d.player);
-  return j.length?j:[JUDGES.find(n=>n!==caller&&n!==d.player)];
+  return [d.player]; // the person who got called out answers it themselves
 }
 function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image(),u=URL.createObjectURL(file);
   img.onload=()=>{const s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};
